@@ -7,3 +7,4 @@ data/
 third_party/mujoco_menagerie/
 snapshots/*/*.parquet
 *.mp4
+*.egg-info/
