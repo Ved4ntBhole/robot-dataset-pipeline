@@ -32,3 +32,40 @@ velocity becomes about 57× too big.
 
 **Frame rate.** Each frame has a `timestamp`. The real rate is 1 / median(time between consecutive
 frames): ALOHA 0.02 s → 50 Hz, SO-100 0.0333 s → 30 Hz, matching `info.json`.
+
+## Phase 2: Embodiment registry, joint conventions, and MuJoCo models
+
+**Why a registry?** Without one, facts like "index 4 of SO-100 is wrist roll, in degrees, with
+zero 90° away from the model's zero" end up scattered as magic numbers in code. A registry puts them
+in one validated file per robot. Adding robot number 3 means adding a YAML file, not editing the
+converter.
+
+**Joint conventions: zero and direction.** A joint angle only means something relative to a chosen
+zero position and a positive direction. Two systems describing the *same* physical pose can
+disagree by a constant (an **offset**, for example where the calibration put zero) and by a
+**sign** (which way counts as positive). The registry stores
+`model = sign * source + offset` per joint.
+
+**MJCF and MuJoCo basics.** A MuJoCo model (an MJCF XML file) is a tree of *bodies*, connected by
+*joints*. `qpos` is the vector of all joint positions; each joint owns a slot (`jnt_qposadr`) and
+has a `jnt_range`. *Sites* are named marker points attached to bodies, handy as end-effector
+points. *Keyframes* are saved poses (ALOHA's `neutral_pose`, SO-100's `rest`), useful as
+reference poses to compare with real data.
+
+**Forward kinematics (preview).** Given joint angles, FK computes where every body ends up in
+the world by chaining each joint's rotation along the tree. MuJoCo does this in
+`mujoco.mj_kinematics(model, data)`; afterwards `data.xpos` and `data.site_xpos` hold world
+positions. Phase 2 already used it to fit the SO-100 offsets: "with these offsets, do the
+fingertips touch the table without going through it?"
+
+**Why an end-effector point *on the roll axis*?** Rotating about an axis doesn't move points that
+lie on that axis. Putting the SO-100 fingertip point on the wrist-roll axis makes the FK checks
+independent of the one sign we couldn't verify.
+
+**Identifiability (an honest-science point).** The table-contact fit pinned down the *sum* of the
+shoulder and elbow offsets, not each one. When data can't separate two parameters, say so and use
+outside knowledge (calibration poses are 90° poses) to choose, rather than claiming the data
+proved it.
+
+**Pinning revisions.** A Hub dataset can change. Downloading by commit sha (`revision=`) means
+the same bytes every time, which is the first step towards reproducibility.

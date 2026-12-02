@@ -1,0 +1,86 @@
+# Embodiment registry entry: ALOHA (static), bimanual.
+# Evidence for every number below is reproduced by `python scripts/registry_evidence.py`
+# and written up in docs/REGISTRY.md.
+id: aloha
+display_name: ALOHA static (bimanual, 2 x 6-DoF + 2 grippers)
+source:
+  repo_id: lerobot/aloha_static_coffee
+  revision: b144896feb1f37398a862927b22cd3abdf005a6b
+  codebase_version: v3.0
+  state_key: observation.state
+  action_key: action
+num_arms: 2
+arms: [left, right]
+dof: 12
+state_dim: 14
+action_dim: 14
+control_rate_hz: 50          # meta/info.json fps; measured median frame gap 0.0200 s agrees
+unit_evidence: >-
+  All 12 arm joints stay within about +/-1.4 over 55,000 frames; every episode starts at
+  [0, -0.96, 1.16, 0, -0.30, 0] per arm, which is exactly the Menagerie ALOHA 'neutral_pose'
+  keyframe in radians. Read as degrees, the arm would barely move (under 1.5 degrees), which is
+  implausible for a coffee-making task. Grippers start near 0 and reach about 0.95: already
+  normalised 0..1.
+
+mujoco:
+  model_path: third_party/mujoco_menagerie/aloha/scene.xml
+  menagerie_commit: 79a68d43c43bf2a2b281495be4c0fe7759506db2
+  table_height_m: 0.0        # top of the 'table' collision box: z = -0.1009 + 0.1 = -0.0009 m
+  end_effectors:
+    - arm: left
+      site: left/gripper
+      notes: Site defined by Menagerie between the fingers, 0.13 m out from the wrist.
+    - arm: right
+      site: right/gripper
+      notes: Same as left.
+
+# Joint order is identical for observation.state and action (both listed in meta/info.json).
+# Revolute limits are the MJCF jnt_range. Sign/offset are identity: dataset zero == model zero.
+joints:
+  - {index: 0,  name: left_waist,         source_name: left_waist,         arm: left,  type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: left/waist,         mapping_verified: true}
+  - {index: 1,  name: left_shoulder,      source_name: left_shoulder,      arm: left,  type: revolute, source_unit: rad, limits: [-1.85005, 1.25664], limits_source: mjcf, mjcf_joint: left/shoulder,      mapping_verified: true}
+  - {index: 2,  name: left_elbow,         source_name: left_elbow,         arm: left,  type: revolute, source_unit: rad, limits: [-1.76278, 1.6057],  limits_source: mjcf, mjcf_joint: left/elbow,         mapping_verified: true}
+  - {index: 3,  name: left_forearm_roll,  source_name: left_forearm_roll,  arm: left,  type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: left/forearm_roll,  mapping_verified: true}
+  - {index: 4,  name: left_wrist_angle,   source_name: left_wrist_angle,   arm: left,  type: revolute, source_unit: rad, limits: [-1.8675, 2.23402],  limits_source: mjcf, mjcf_joint: left/wrist_angle,   mapping_verified: true}
+  - {index: 5,  name: left_wrist_rotate,  source_name: left_wrist_rotate,  arm: left,  type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: left/wrist_rotate,  mapping_verified: true}
+  - index: 6
+    name: left_gripper
+    source_name: left_gripper
+    arm: left
+    type: gripper
+    source_unit: normalized
+    limits: [0.0, 1.0]
+    limits_source: definition
+    mapping_verified: true
+    gripper:
+      closed_value: 0.0
+      open_value: 1.0
+      provenance: >-
+        Source is already normalised (0 at the closed start pose, about 0.95 when open).
+        Slightly negative values (state down to -0.017, action down to -0.053) are consistent
+        with the gripper being commanded to squeeze past the closed position.
+      mjcf_joints: [left/left_finger, left/right_finger]
+      mjcf_closed: 0.002     # MJCF ctrlrange (0.002, 0.037) m, "measured values from a real robot"
+      mjcf_open: 0.037
+  - {index: 7,  name: right_waist,        source_name: right_waist,        arm: right, type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: right/waist,        mapping_verified: true}
+  - {index: 8,  name: right_shoulder,     source_name: right_shoulder,     arm: right, type: revolute, source_unit: rad, limits: [-1.85005, 1.25664], limits_source: mjcf, mjcf_joint: right/shoulder,     mapping_verified: true}
+  - {index: 9,  name: right_elbow,        source_name: right_elbow,        arm: right, type: revolute, source_unit: rad, limits: [-1.76278, 1.6057],  limits_source: mjcf, mjcf_joint: right/elbow,        mapping_verified: true}
+  - {index: 10, name: right_forearm_roll, source_name: right_forearm_roll, arm: right, type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: right/forearm_roll, mapping_verified: true}
+  - {index: 11, name: right_wrist_angle,  source_name: right_wrist_angle,  arm: right, type: revolute, source_unit: rad, limits: [-1.8675, 2.23402],  limits_source: mjcf, mjcf_joint: right/wrist_angle,  mapping_verified: true}
+  - {index: 12, name: right_wrist_rotate, source_name: right_wrist_rotate, arm: right, type: revolute, source_unit: rad, limits: [-3.14158, 3.14158], limits_source: mjcf, mjcf_joint: right/wrist_rotate, mapping_verified: true}
+  - index: 13
+    name: right_gripper
+    source_name: right_gripper
+    arm: right
+    type: gripper
+    source_unit: normalized
+    limits: [0.0, 1.0]
+    limits_source: definition
+    mapping_verified: true
+    gripper:
+      closed_value: 0.0
+      open_value: 1.0
+      provenance: Same convention as left_gripper.
+      mjcf_joints: [right/left_finger, right/right_finger]
+      mjcf_closed: 0.002
+      mjcf_open: 0.037

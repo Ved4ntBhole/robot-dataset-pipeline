@@ -1,0 +1,135 @@
+# Embodiment registry entry: SO-100, single arm.
+# Evidence for every number below is reproduced by `python scripts/registry_evidence.py`
+# and written up in docs/REGISTRY.md.
+id: so100
+display_name: SO-100 (single arm, 5-DoF + gripper)
+source:
+  repo_id: lerobot/svla_so100_pickplace
+  revision: 728583b5eaf9e739a7f119e2def466fa1d552402
+  codebase_version: v3.0
+  state_key: observation.state
+  action_key: action
+num_arms: 1
+arms: [main]
+dof: 5
+state_dim: 6
+action_dim: 6
+control_rate_hz: 30          # meta/info.json fps; measured median frame gap 0.0333 s agrees
+unit_evidence: >-
+  Values reach -89.8 (shoulder_lift) and 123.1 (wrist_roll) over 19,631 frames. No revolute joint
+  can sit at 123 radians, and 123 is outside the -100..100 range newer LeRobot recordings use for
+  normalised joints, so the unit is degrees.
+
+mujoco:
+  model_path: third_party/mujoco_menagerie/trs_so_arm100/scene.xml
+  menagerie_commit: 79a68d43c43bf2a2b281495be4c0fe7759506db2
+  table_height_m: 0.0        # robot base sits on the z = 0 plane; the arm is clamped to the table
+  end_effectors:
+    - arm: main
+      body: Fixed_Jaw
+      offset: [0.0, -0.10, 0.0]
+      notes: >-
+        Menagerie defines no site, so we use a point near the fingertips (the fixed jaw mesh ends at
+        y = -0.106 in the Fixed_Jaw frame). It lies on the wrist-roll axis, so wrist roll (whose
+        sign is unverified) cannot move it.
+
+# Joint order is identical for observation.state and action.
+# Mapping to MuJoCo: model_rad = sign * radians(source_deg) + offset_rad.
+# Model zero = arm stretched out horizontally forward (-y); the dataset's calibration zero differs.
+joints:
+  - index: 0
+    name: shoulder_pan
+    source_name: main_shoulder_pan
+    arm: main
+    type: revolute
+    source_unit: deg
+    limits: [-1.92, 1.92]
+    limits_source: mjcf
+    mjcf_joint: Rotation
+    sign: 1
+    offset_rad: 0.0
+    mapping_verified: false
+    notes: >-
+      Offset 0: episodes start at 0.75 deg and the model rest keyframe has 0. The SIGN (left vs right)
+      cannot be determined from joint values alone: it mirrors the path but does not change height,
+      speed or limit checks. Needs a visual check against the camera video (docs/REVIEW_CHECKLIST.md).
+  - index: 1
+    name: shoulder_lift
+    source_name: main_shoulder_lift
+    arm: main
+    type: revolute
+    source_unit: deg
+    limits: [-3.32, 0.174]
+    limits_source: mjcf
+    mjcf_joint: Pitch
+    sign: 1
+    offset_rad: -1.5707963
+    mapping_verified: true
+    notes: >-
+      Sign +1: the rest pose (-86.7 deg) is the low end of the data range, matching the model rest at its
+      lower limit; sign -1 would push 42 deg far outside the model range. Offset -90 deg: the table-contact
+      fit only fixes shoulder+elbow offsets to sum to about -4 deg; -90/+90 is chosen because calibration
+      poses are 90-degree poses. With it, 0% of frames fall outside model limits and the lowest fingertip
+      point is 5 mm below the table (within calibration error).
+  - index: 2
+    name: elbow_flex
+    source_name: main_elbow_flex
+    arm: main
+    type: revolute
+    source_unit: deg
+    limits: [-0.174, 3.14]
+    limits_source: mjcf
+    mjcf_joint: Elbow
+    sign: 1
+    offset_rad: 1.5707963
+    mapping_verified: true
+    notes: >-
+      Sign +1: rest (74.8 deg) is the top of the data range, matching the model rest near its upper limit
+      (3.11 rad). Offset +90 deg: see shoulder_lift.
+  - index: 3
+    name: wrist_flex
+    source_name: main_wrist_flex
+    arm: main
+    type: revolute
+    source_unit: deg
+    limits: [-1.66, 1.66]
+    limits_source: mjcf
+    mjcf_joint: Wrist_Pitch
+    sign: 1
+    offset_rad: 0.0
+    mapping_verified: true
+    notes: Rest is 72.5 deg in the data and 67.6 deg (1.18 rad) in the model rest keyframe; sign -1 would give -72.5.
+  - index: 4
+    name: wrist_roll
+    source_name: main_wrist_roll
+    arm: main
+    type: revolute
+    source_unit: deg
+    limits: [-2.79, 2.79]
+    limits_source: mjcf
+    mjcf_joint: Wrist_Roll
+    sign: 1
+    offset_rad: -1.5707963
+    mapping_verified: false
+    notes: >-
+      Offset -90 deg: the data rests at 86.4 deg and the model rest keyframe has 0. Sign is unverified;
+      it does not affect the end-effector point, which lies on the roll axis.
+  - index: 5
+    name: gripper
+    source_name: main_gripper
+    arm: main
+    type: gripper
+    source_unit: deg
+    limits: [0.0, 1.0]
+    limits_source: definition
+    mapping_verified: true
+    gripper:
+      closed_value: 0.0
+      open_value: 100.27
+      provenance: >-
+        Gripper is in degrees: 0.35 deg at rest (closed), at most 34.9 deg. Fully open is defined as the
+        MJCF Jaw upper limit, 1.75 rad = 100.27 deg, so 1.0 means mechanically fully open. This dataset
+        only uses 0..0.35 of that range.
+      mjcf_joints: [Jaw]
+      mjcf_closed: 0.0
+      mjcf_open: 1.75

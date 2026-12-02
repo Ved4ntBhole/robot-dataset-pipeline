@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdp"
+version = "0.1.0"
+description = "Cross-embodiment robot dataset pipeline: harmonise LeRobot datasets, validate them, replay in MuJoCo."
+requires-python = ">=3.10"
+# Exact pins live in requirements.txt; these are the minimum versions the code needs.
+dependencies = [
+    "huggingface_hub>=0.30",
+    "pyarrow>=15",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "mujoco>=3.2",
+    "pydantic>=2.5",
+    "PyYAML>=6",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rdp = "rdp.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

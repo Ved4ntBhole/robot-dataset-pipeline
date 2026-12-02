@@ -1,0 +1,60 @@
+"""Command-line interface: `rdp <command>`. Each pipeline phase adds a command here."""
+
+from __future__ import annotations
+
+import typer
+
+from rdp import download as dl
+from rdp.registry import check_against_model, load_registry, registry_hash
+
+app = typer.Typer(help="Cross-embodiment robot dataset pipeline.", no_args_is_help=True)
+
+
+@app.command()
+def registry() -> None:
+    """Validate every registry file, cross-check it against its MuJoCo model, and print a summary."""
+    regs = load_registry()  # raises with a clear message if any YAML breaks the schema
+    failed = False
+    for emb in regs.values():
+        typer.echo(
+            f"[{emb.id}] {emb.display_name}: arms={emb.num_arms} dof={emb.dof} "
+            f"state_dim={emb.state_dim} action_dim={emb.action_dim} rate={emb.control_rate_hz:g} Hz"
+        )
+        for j in emb.joints:
+            target = j.mjcf_joint or ",".join(j.gripper.mjcf_joints)
+            flag = "" if j.mapping_verified else "   <-- mapping not verified"
+            typer.echo(
+                f"   {j.index:2d} {j.name:20s} {j.type:8s} src={j.source_unit:10s} "
+                f"limits=({j.limits[0]:+.3f},{j.limits[1]:+.3f}) sign={j.sign:+d} "
+                f"offset={j.offset_rad:+.4f} -> {target}{flag}"
+            )
+        if not emb.model_path.exists():
+            typer.echo(f"   ! MuJoCo model not found at {emb.model_path} (see README: get Menagerie)")
+            failed = True
+            continue
+        problems = check_against_model(emb)
+        for p in problems:
+            typer.echo(f"   ! {p}")
+        failed |= bool(problems)
+        typer.echo("   model cross-check: " + ("FAILED" if problems else "ok"))
+    typer.echo(f"registry sha256: {registry_hash()}")
+    raise typer.Exit(code=1 if failed else 0)
+
+
+@app.command()
+def download() -> None:
+    """Download each registry dataset (pinned revision, no videos) and check info.json against the registry."""
+    failed = False
+    for emb in load_registry().values():
+        typer.echo(f"[{emb.id}] downloading {emb.source.repo_id}@{emb.source.revision[:8]} ...")
+        path = dl.download(emb)
+        problems = dl.check_info_against_registry(emb, dl.read_info(path))
+        for p in problems:
+            typer.echo(f"   ! {p}")
+        failed |= bool(problems)
+        typer.echo(f"   -> {path}  info.json check: " + ("FAILED" if problems else "ok"))
+    raise typer.Exit(code=1 if failed else 0)
+
+
+if __name__ == "__main__":
+    app()
