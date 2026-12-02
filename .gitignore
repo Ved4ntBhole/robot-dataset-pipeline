@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Downloaded / generated data (manifests and small reports are committed explicitly)
+data/
+third_party/mujoco_menagerie/
+snapshots/*/*.parquet
+*.mp4

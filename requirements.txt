@@ -1,0 +1,6 @@
+# Pinned versions verified on Windows 11, Python 3.13.1 (2026-12-02)
+huggingface_hub==2.5.0
+pyarrow==26.0.1
+pandas==3.1.2
+numpy==2.5.5
+mujoco==4.1.0
