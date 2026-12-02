@@ -88,7 +88,7 @@ def main() -> None:
         f"- max |converted - directly converted raw|: {np.abs(conv - direct).max():.2e} (float32 storage precision)",
         "",
     ]
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
 
 

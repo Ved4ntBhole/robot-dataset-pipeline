@@ -131,7 +131,7 @@ def main() -> None:
                 *so100_offset_search(emb, state),
                 "",
             ]
-    OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
 
 
