@@ -63,7 +63,7 @@ joints:
     limits_source: mjcf
     mjcf_joint: Pitch
     sign: 1
-    offset_rad: -1.5707963
+    offset_rad: -1.5707963267948966   # -pi/2 = -90 deg
     mapping_verified: true
     notes: >-
       Sign +1: the rest pose (-86.7 deg) is the low end of the data range, matching the model rest at its
@@ -81,7 +81,7 @@ joints:
     limits_source: mjcf
     mjcf_joint: Elbow
     sign: 1
-    offset_rad: 1.5707963
+    offset_rad: 1.5707963267948966    # +pi/2 = +90 deg
     mapping_verified: true
     notes: >-
       Sign +1: rest (74.8 deg) is the top of the data range, matching the model rest near its upper limit
@@ -109,7 +109,7 @@ joints:
     limits_source: mjcf
     mjcf_joint: Wrist_Roll
     sign: 1
-    offset_rad: -1.5707963
+    offset_rad: -1.5707963267948966   # -pi/2 = -90 deg
     mapping_verified: false
     notes: >-
       Offset -90 deg: the data rests at 86.4 deg and the model rest keyframe has 0. Sign is unverified;

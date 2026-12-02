@@ -69,3 +69,36 @@ proved it.
 
 **Pinning revisions.** A Hub dataset can change. Downloading by commit sha (`revision=`) means
 the same bytes every time, which is the first step towards reproducibility.
+
+## Phase 3: Converting to one schema: units, resampling, padding
+
+**Converting units once, at ingestion.** Everything downstream (validation, FK, training) sees one
+convention: radians in the model's convention, gripper 0..1, seconds. If each consumer converted
+for itself, one of them would eventually forget, and that's exactly the "57× too fast" bug.
+
+**Resampling = putting samples on a new time grid.** ALOHA has a sample every 20 ms, SO-100 every
+33.3 ms. To mix them, both go onto a 33.3 ms (30 Hz) grid. For a grid time that falls between two
+real samples, linear interpolation draws a straight line between them:
+`x(t) = x0 + (x1 - x0) * (t - t0) / (t1 - t0)`. Error bound for a smooth signal:
+`dt^2 / 8 * max|x''|`. The sine-wave test checks this.
+
+**Nyquist and aliasing.** A grid at rate *f* can only represent motion slower than *f*/2 (15 Hz for
+30 Hz). Faster motion doesn't vanish when you downsample: it shows up as fake slow motion
+(aliasing, like wagon wheels spinning backwards on film). The usual fix is a low-pass filter before
+downsampling. We measured that over 99% of ALOHA's joint motion is below 15 Hz, so the filter
+isn't needed here. That's measured, not assumed (`scripts/resampling_evidence.py`).
+
+**Why not upsample to 50 Hz?** SO-100 would gain 2 interpolated frames for every 3 real ones. They
+look like data but contain no new information, and they'd inflate SO-100's apparent size.
+
+**float32 vs float64 time.** float32 has about 7 significant digits, so at t = 20 s it can only
+resolve about 2 µs. 3.3 s is stored as 3.2999999 s. That's harmless on its own, but code like
+`floor(duration * 30)` then lands on 98 instead of 99 and drops a frame. A unit test caught this
+during development; the fix is a tolerance measured in fractions of a frame.
+
+**Padding with masks.** ALOHA has 14 numbers per frame, SO-100 has 6. Pad SO-100 with 8 zeros to
+get a fixed shape of 14, plus a boolean mask `[T,T,T,T,T,T,F,F,...]`. The mask matters: without it a
+model would learn that SO-100 has 8 joints permanently sitting at 0 rad.
+
+**Traceability.** Every converted row keeps `source_episode_index` and `source_frame_index`, so a
+suspicious converted frame can be traced back to the exact raw frame (and video frame).

@@ -56,5 +56,29 @@ def download() -> None:
     raise typer.Exit(code=1 if failed else 0)
 
 
+@app.command()
+def convert(
+    max_episodes: int = typer.Option(None, help="Convert only the first N episodes per dataset (default: all)."),
+) -> None:
+    """Convert raw datasets to the unified schema: radians/0..1 gripper, 30 Hz, padded to 14 with masks."""
+    from rdp.convert import TARGET_HZ, convert_dataset, read_unified
+
+    for emb in load_registry().values():
+        out, logs = convert_dataset(emb, dl.raw_path(emb), max_episodes=max_episodes)
+        done = [lg for lg in logs if lg.status == "converted"]
+        skipped = [lg for lg in logs if lg.status != "converted"]
+        df = read_unified(out)
+        typer.echo(
+            f"[{emb.id}] {len(done)} episodes converted, {len(skipped)} skipped; "
+            f"{sum(lg.n_source_frames for lg in logs)} source frames @ {emb.control_rate_hz:g} Hz -> "
+            f"{len(df)} frames @ {TARGET_HZ:g} Hz; duplicates dropped: "
+            f"{sum(lg.duplicate_timestamps_dropped for lg in logs)}, frames across gaps: "
+            f"{sum(lg.frames_across_gap for lg in logs)}"
+        )
+        for lg in skipped:
+            typer.echo(f"   skipped episode {lg.source_episode_index}: {lg.reason}")
+        typer.echo(f"   -> {out}")
+
+
 if __name__ == "__main__":
     app()
