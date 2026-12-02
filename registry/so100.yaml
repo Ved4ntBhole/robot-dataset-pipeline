@@ -33,6 +33,16 @@ mujoco:
         y = -0.106 in the Fixed_Jaw frame). It lies on the wrist-roll axis, so wrist roll (whose
         sign is unverified) cannot move it.
 
+validation:
+  max_joint_speed_rad_s: 6.0       # clean data max 2.95 rad/s (99.9th pct <= 2.4)
+  max_joint_accel_rad_s2: 80.0     # clean data max 35 rad/s^2
+  max_gripper_speed_per_s: 1.5     # clean data max 0.7 /s
+  limit_tolerance_rad: 0.035       # 2 deg: the +/-90 deg offsets are a calibration estimate (docs/REGISTRY.md)
+  limit_tolerance_gripper: 0.05
+  provenance: >-
+    About 2x the largest value seen in this robot's clean recordings
+    (scripts/validation_evidence.py); a 57x unit error or a one-frame glitch exceeds them.
+
 # Joint order is identical for observation.state and action.
 # Mapping to MuJoCo: model_rad = sign * radians(source_deg) + offset_rad.
 # Model zero = arm stretched out horizontally forward (-y); the dataset's calibration zero differs.

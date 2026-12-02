@@ -34,6 +34,16 @@ mujoco:
       site: right/gripper
       notes: Same as left.
 
+validation:
+  max_joint_speed_rad_s: 6.0       # clean data max 3.07 rad/s (99.9th pct <= 1.8)
+  max_joint_accel_rad_s2: 200.0    # clean data max 88 rad/s^2
+  max_gripper_speed_per_s: 10.0    # clean data max 3.8 /s (full open->close in 0.1 s would be 10 /s)
+  limit_tolerance_rad: 0.035       # 2 deg: calibration and model-vs-robot uncertainty
+  limit_tolerance_gripper: 0.05    # grippers squeezing past "closed" read slightly below 0 (min -0.017)
+  provenance: >-
+    About 2x the largest value seen in the clean recordings (scripts/validation_evidence.py), so normal
+    teleoperation never triggers them, while a degrees-as-radians mix-up (57x) or a one-frame glitch does.
+
 # Joint order is identical for observation.state and action (both listed in meta/info.json).
 # Revolute limits are the MJCF jnt_range. Sign/offset are identity: dataset zero == model zero.
 joints:

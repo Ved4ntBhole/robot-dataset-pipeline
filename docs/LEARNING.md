@@ -102,3 +102,41 @@ model would learn that SO-100 has 8 joints permanently sitting at 0 rad.
 
 **Traceability.** Every converted row keeps `source_episode_index` and `source_frame_index`, so a
 suspicious converted frame can be traced back to the exact raw frame (and video frame).
+
+## Phase 4: Validation checks, fault injection, and not fooling yourself
+
+**Finite differences.** Speed is not recorded, so it's estimated from positions:
+`v ≈ (q[k+1] - q[k]) / (t[k+1] - t[k])`, and acceleration is the same applied to `v`. Differencing
+amplifies noise and glitches. A single bad sample of size δ shows up as a speed of δ·fps and an
+acceleration of about 2δ·fps². That's why acceleration is the most sensitive glitch detector, and
+why the same glitch is harder to see at 30 Hz than at 50 Hz (fps² is 900 vs 2500).
+
+**Why 57× matters for unit checks.** If degrees are read as radians, every angle, speed and range is
+57.3× too large. That gives two independent tests: an absolute one (more than 2π rad is impossible
+for these joints) and a relative one (this episode's range compared with the usual range for that
+joint). The relative test also catches the opposite mistake, radians stored in a degrees dataset,
+where every value is small but valid.
+
+**Choosing a threshold between two hypotheses.** "Same unit" gives a ratio near 1×; "swapped" gives
+57×. On a log scale the fair midpoint is √57.3 ≈ 7.6×, the same factor away from both. The same
+idea gives the timestamp-gap threshold: 1.5× sits between "on time" (1×) and "one frame lost" (2×).
+
+**Severity levels.** Not every finding means the same thing. A NaN is definitely wrong (error); a
+joint 0.003 past its limit during a grasp might be fine (warning: look at it); a within-tolerance
+excursion is just recorded (info). Separating them stops reviewers drowning in noise while keeping
+everything visible.
+
+**Fault injection = testing the tests.** A check that never fires on clean data might be correct, or
+it might be broken. To tell the difference, take known-good data, break exactly one thing, and
+confirm the right check fires (and nothing unrelated). Then check that the clean data produces no
+findings: that's the false-positive test.
+
+**Synthetic vs real benchmarks.** Synthetic sine-wave episodes prove the logic. Injecting the same
+faults into the 100 *real* episodes measures detection on realistic motion, and it found two real
+weaknesses that the synthetic tests missed (SO-100 thresholds copied from ALOHA; a ratio cut-off
+with too little margin).
+
+**Tuning without cheating.** Thresholds were changed after seeing data, which is normal, but each
+change follows a rule written down in advance (2× the clean maximum; geometric midpoint), is logged
+with its reason in docs/VALIDATION.md, and keeps clean false alarms at the same level. Changing
+thresholds until the numbers look good would be overfitting the checks to one dataset.

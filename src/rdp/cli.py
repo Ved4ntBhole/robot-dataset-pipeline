@@ -80,5 +80,39 @@ def convert(
         typer.echo(f"   -> {out}")
 
 
+@app.command()
+def validate(
+    stage: str = typer.Option("both", help="raw, converted, or both"),
+    max_episodes: int = typer.Option(None, help="Validate only the first N raw episodes per dataset."),
+    out: str = typer.Option("data/reports", help="Output folder for reports."),
+) -> None:
+    """Run all quality checks; write per-episode JSON/CSV reports and a summary (md + html)."""
+    from pathlib import Path
+
+    from rdp.convert import UNIFIED_DIR, read_unified
+    from rdp.lerobot_io import load_raw_frames
+    from rdp.registry import REPO_ROOT
+    from rdp.report import write_dataset_report, write_summary
+    from rdp.validate import validate_converted, validate_raw
+
+    if stage not in ("raw", "converted", "both"):
+        raise typer.BadParameter("stage must be raw, converted or both")
+    out_dir = Path(out) if Path(out).is_absolute() else REPO_ROOT / out
+    regs = load_registry()
+    reports = []
+    for emb in regs.values():
+        if stage in ("raw", "both"):
+            reports.append(validate_raw(emb, load_raw_frames(dl.raw_path(emb)), max_episodes))
+        if stage in ("converted", "both"):
+            reports.append(validate_converted(emb, read_unified(UNIFIED_DIR / f"{emb.id}.parquet")))
+    for rep in reports:
+        write_dataset_report(rep, out_dir)
+        checks = ", ".join(f"{c}={n}" for c, n in sorted(rep.episodes_by_check().items())) or "none"
+        typer.echo(f"[{rep.stage:9s} {rep.embodiment_id:5s}] flagged {rep.n_flagged} of {len(rep.episodes)} episodes; "
+                   f"episodes per check: {checks}")
+    write_summary(reports, out_dir, {k: e.validation.model_dump() for k, e in regs.items()})
+    typer.echo(f"reports -> {out_dir} (summary.md, summary.html)")
+
+
 if __name__ == "__main__":
     app()

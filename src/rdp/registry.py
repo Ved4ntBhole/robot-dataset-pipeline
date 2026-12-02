@@ -130,6 +130,22 @@ class MujocoConfig(_Strict):
     table_height_m: float = Field(description="z of the work surface in the model's world frame")
 
 
+class ValidationThresholds(_Strict):
+    """Per-robot thresholds for the validation checks (rdp.validate), in standard units.
+
+    They are set well above what clean data from the robot shows (measured by
+    scripts/validation_evidence.py) and well below what the faults they target produce. A unit mix-up
+    makes speeds about 57x too large, and a one-frame glitch makes a huge acceleration.
+    """
+
+    max_joint_speed_rad_s: float = Field(gt=0)
+    max_joint_accel_rad_s2: float = Field(gt=0)
+    max_gripper_speed_per_s: float = Field(gt=0, description="gripper opening fraction per second")
+    limit_tolerance_rad: float = Field(ge=0)
+    limit_tolerance_gripper: float = Field(ge=0)
+    provenance: str
+
+
 class Embodiment(_Strict):
     id: str
     display_name: str
@@ -142,6 +158,7 @@ class Embodiment(_Strict):
     control_rate_hz: float = Field(gt=0)
     joints: list[Joint]
     mujoco: MujocoConfig
+    validation: ValidationThresholds
     unit_evidence: str = Field(description="how source units were determined (short summary)")
 
     @model_validator(mode="after")
