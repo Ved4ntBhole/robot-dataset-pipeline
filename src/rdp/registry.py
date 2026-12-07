@@ -143,6 +143,10 @@ class ValidationThresholds(_Strict):
     max_gripper_speed_per_s: float = Field(gt=0, description="gripper opening fraction per second")
     limit_tolerance_rad: float = Field(ge=0)
     limit_tolerance_gripper: float = Field(ge=0)
+    # Forward-kinematics plausibility (rdp.fk_checks), metres and m/s
+    max_ee_speed_m_s: float = Field(gt=0)
+    ee_below_table_margin_m: float = Field(ge=0, description="EE may dip this far below the table (calibration error)")
+    max_penetration_m: float = Field(gt=0, description="deeper geometry overlap than this is flagged")
     provenance: str
 
 

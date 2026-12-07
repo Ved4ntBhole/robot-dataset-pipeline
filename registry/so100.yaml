@@ -39,6 +39,9 @@ validation:
   max_gripper_speed_per_s: 1.5     # clean data max 0.7 /s
   limit_tolerance_rad: 0.035       # 2 deg: the +/-90 deg offsets are a calibration estimate (docs/REGISTRY.md)
   limit_tolerance_gripper: 0.05
+  max_ee_speed_m_s: 0.75           # clean data max 0.36 m/s (fingertip point, at 30 Hz)
+  ee_below_table_margin_m: 0.03    # +/-4 deg offset uncertainty x ~0.3 m reach = ~2 cm; clean min -5 mm
+  max_penetration_m: 0.03          # same reasoning; clean data max jaw-table overlap 1.6 cm
   provenance: >-
     About 2x the largest value seen in this robot's clean recordings
     (scripts/validation_evidence.py); a 57x unit error or a one-frame glitch exceeds them.

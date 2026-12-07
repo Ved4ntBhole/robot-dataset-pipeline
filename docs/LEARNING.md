@@ -140,3 +140,42 @@ with too little margin).
 change follows a rule written down in advance (2× the clean maximum; geometric midpoint), is logged
 with its reason in docs/VALIDATION.md, and keeps clean false alarms at the same level. Changing
 thresholds until the numbers look good would be overfitting the checks to one dataset.
+
+## Phase 5: MuJoCo replay and forward kinematics
+
+**Forward kinematics (FK).** Joint angles in, positions out. Each link is a rigid body attached to
+its parent at a fixed offset; each joint rotates (hinge) or slides (slide) the child relative to the
+parent. Starting at the world and composing "fixed offset, then joint rotation" link by link gives
+every body's position and orientation. `reference_fk()` in `kinematics.py` does exactly this in
+about 20 lines, and a test checks it against MuJoCo. The opposite problem, inverse kinematics
+(which angles put the hand *here*?), is much harder and isn't needed here.
+
+**Rotation matrices and quaternions.** A body's orientation is a 3×3 rotation matrix R. A point p
+fixed in the body is at `position + R @ p` in the world. MuJoCo stores fixed orientations as
+quaternions (w, x, y, z), a compact 4-number form that converts to R. A joint rotation by angle q
+about axis a is Rodrigues' formula: `I + sin(q)·K + (1 − cos(q))·K²`, where K is the cross-product
+matrix of a.
+
+**qpos.** MuJoCo's vector of all joint positions. Replay = for each frame, write qpos, call
+`mj_kinematics` (positions only) or `mj_forward` (positions plus everything else, for drawing),
+read positions. No physics simulation is needed: we're not asking what the robot *would* do, just
+where its parts *are* for recorded angles.
+
+**Sites.** Named points attached to bodies. ALOHA's model has a `gripper` site between the
+fingers; SO-100's doesn't, so the registry defines a point in the jaw's body frame instead.
+
+**Contacts and penetration.** `mj_collision` finds overlapping collision shapes. A contact's `dist`
+is negative when shapes overlap; −dist is the penetration depth. Small overlaps are normal
+(collision meshes are approximations; calibration is imperfect); deep ones mean the recorded motion
+is impossible ("the arm passed through the table").
+
+**Plausibility vs accuracy.** FK shows where the hand *would be* given the angles and the model.
+The datasets don't record where the hand really was, so FK can show a motion is impossible (under
+the table, teleporting, arms intersecting), but not that a possible motion is wrong. The sensitivity
+study measured this: errors that push the hand down are caught; mirror-image errors that swing it
+sideways are not. To go further you'd need ground truth: camera frames, motion capture, or a
+recorded end-effector pose.
+
+**Offscreen rendering.** `mujoco.Renderer` draws the scene into an image without opening a window
+(an OpenGL context). That's how the README GIFs are made. The interactive `mujoco.viewer` is for
+people.

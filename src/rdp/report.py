@@ -36,7 +36,15 @@ CHECK_DESCRIPTIONS = {
     "too_short": f"episode shorter than {V.MIN_DURATION_S:g} s",
     "schema": "padding / mask / dim inconsistent (converted only)",
     "interpolated_across_gap": "converted frames interpolated across a source gap",
+    "fk_ee_below_table": "end-effector below the table by more than the margin (FK)",
+    "fk_ee_near_table": "end-effector slightly below the table, within margin (FK)",
+    "fk_ee_speed_spike": "end-effector speed above registry maximum (FK)",
+    "fk_model_joint_range": "qpos outside the MuJoCo model's joint range (FK)",
+    "fk_penetration": "robot overlaps table, itself or the other arm beyond the limit (FK)",
+    "fk_shallow_contact": "robot overlap of 5 mm up to the limit (FK)",
 }
+
+STAGES = ("raw", "converted", "fk")
 
 
 def write_dataset_report(rep: DatasetReport, out_dir: Path) -> Path:
@@ -59,8 +67,22 @@ def write_dataset_report(rep: DatasetReport, out_dir: Path) -> Path:
     return d
 
 
+def overall(reports: list[DatasetReport]) -> list[dict]:
+    """Per embodiment: episodes flagged in ANY stage (an episode is counted once)."""
+    out = []
+    for emb_id in dict.fromkeys(r.embodiment_id for r in reports):
+        reps = [r for r in reports if r.embodiment_id == emb_id]
+        episodes = sorted({e.episode_id for r in reps for e in r.episodes})
+        by_stage = {r.stage: {e.episode_id for e in r.episodes if e.flagged} for r in reps}
+        flagged = sorted(set().union(*by_stage.values()))
+        out.append({"embodiment_id": emb_id, "episodes": len(episodes), "flagged": len(flagged),
+                    "flagged_by_stage": {k: len(v) for k, v in by_stage.items()},
+                    "flagged_episodes": flagged})
+    return out
+
+
 def summarize(reports: list[DatasetReport]) -> dict:
-    out = {"flag_severity": V.FLAG_SEVERITY, "datasets": []}
+    out = {"flag_severity": V.FLAG_SEVERITY, "overall": overall(reports), "datasets": []}
     for r in reports:
         out["datasets"].append({
             "embodiment_id": r.embodiment_id, "stage": r.stage, "source_dataset": r.source_dataset,
@@ -79,14 +101,24 @@ def summarize(reports: list[DatasetReport]) -> dict:
 def _md(summary: dict, thresholds: dict[str, dict]) -> str:
     lines = ["# Validation summary", "",
              f"An episode is **flagged** if it has at least one finding of severity `{summary['flag_severity']}` or `error`.", "",
-             "| stage | embodiment | episodes | flagged | with an error |", "|---|---|---:|---:|---:|"]
+             "## Overall (an episode counts once, whichever stage flagged it)", "",
+             "| embodiment | episodes | flagged | flagged per stage | flagged episodes |", "|---|---:|---:|---|---|"]
+    for o in summary["overall"]:
+        per = ", ".join(f"{k} {v}" for k, v in o["flagged_by_stage"].items())
+        lines.append(f"| {o['embodiment_id']} | {o['episodes']} | {o['flagged']} | {per} | "
+                     f"{', '.join(o['flagged_episodes']) or '-'} |")
+    total_e = sum(o["episodes"] for o in summary["overall"])
+    total_f = sum(o["flagged"] for o in summary["overall"])
+    lines += ["", f"**Total: {total_f} of {total_e} episodes flagged.**", "", "## By stage", "",
+              "| stage | embodiment | episodes | flagged | with an error |", "|---|---|---:|---:|---:|"]
     for d in summary["datasets"]:
         lines.append(f"| {d['stage']} | {d['embodiment_id']} | {d['episodes']} | {d['flagged']} | {d['episodes_with_error']} |")
-    for stage in ("raw", "converted"):
+    for stage in STAGES:
         ds = [d for d in summary["datasets"] if d["stage"] == stage]
         if not ds:
             continue
-        lines += ["", f"## {stage.capitalize()} data: episodes affected per check", "",
+        title = {"raw": "Raw data", "converted": "Converted data", "fk": "MuJoCo FK replay"}[stage]
+        lines += ["", f"## {title}: episodes affected per check", "",
                   "| check | meaning | " + " | ".join(d["embodiment_id"] for d in ds) + " |",
                   "|---|---|" + "---:|" * len(ds)]
         checks = sorted({c for d in ds for c in d["episodes_by_check"]})
@@ -105,6 +137,7 @@ def _md(summary: dict, thresholds: dict[str, dict]) -> str:
               f" (needs >= {V.MIN_EPISODES_FOR_RATIO} episodes)"]
     for emb_id, t in thresholds.items():
         lines.append(f"- {emb_id}: " + ", ".join(f"{k} = {v}" for k, v in t.items() if k != "provenance"))
+    lines.append("- FK contacts: overlaps under 5 mm are ignored; fingers of the same gripper touching is expected")
     lines += ["", "Per-episode details: `<stage>/<embodiment>/episodes.csv`, `findings.csv`, `episodes.json`."]
     return "\n".join(lines) + "\n"
 
