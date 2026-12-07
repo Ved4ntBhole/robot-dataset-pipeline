@@ -8,3 +8,5 @@ pydantic==2.14.4
 PyYAML==6.0.4
 typer==0.29.3
 pytest==9.2.0
+matplotlib==3.11.2
+pillow==13.0.0
