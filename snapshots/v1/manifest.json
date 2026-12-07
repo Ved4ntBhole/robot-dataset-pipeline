@@ -1,0 +1,418 @@
+{
+ "snapshot": "v1",
+ "status": "rejected",
+ "created_utc": "2026-12-07T17:01:09+00:00",
+ "code": {
+  "commit": "a23dbd68ea326e26be727033fe0d55079f61910f",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rdp": "0.1.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "mujoco": "4.1.0",
+  "huggingface_hub": "2.5.0"
+ },
+ "sources": {
+  "aloha": {
+   "repo_id": "lerobot/aloha_static_coffee",
+   "revision": "b144896feb1f37398a862927b22cd3abdf005a6b",
+   "codebase_version": "v3.0",
+   "raw_files": {
+    "data/chunk-000/file-000.parquet": {
+     "sha256": "ed62be90cd794f6672b26485be2b01af47409ba4cd31042fe261ddc79090bcc1",
+     "bytes": 3328560,
+     "content_sha256": "060c4ed3f818a646c889a59ef101e6ae099333ae4340bf54b7b107131e99882d"
+    },
+    "meta/episodes/chunk-000/file-000.parquet": {
+     "sha256": "171893969f80829430ee6e91c4a92a0a07cb2ebf57ae14a93bc103eaf91a2524",
+     "bytes": 130265,
+     "content_sha256": "f1e189f150246d80865ffbdbc02015d6fe9b64ad6c9b2c5bcad56f81901a20c9"
+    },
+    "meta/info.json": {
+     "sha256": "b01266672ae75793cfc0ad4d769ae8601a194ec009b0cac4b443df70b517757e",
+     "bytes": 4481
+    },
+    "meta/stats.json": {
+     "sha256": "af2a2878202a471d947001071891eb4659e2a53ebccc6c28ca78a94793dbcded",
+     "bytes": 13071
+    },
+    "meta/tasks.parquet": {
+     "sha256": "47a2c7bbf780465f2486ce35f44f9b2e6be23d4c58c6798b09d753b7f581a74c",
+     "bytes": 2819,
+     "content_sha256": "00b0c078cc8e804aa37da0ae1fc301bc95f4918655822408bec12b261a4532ba"
+    }
+   }
+  },
+  "so100": {
+   "repo_id": "lerobot/svla_so100_pickplace",
+   "revision": "728583b5eaf9e739a7f119e2def466fa1d552402",
+   "codebase_version": "v3.0",
+   "raw_files": {
+    "data/chunk-000/file-000.parquet": {
+     "sha256": "e74b2786f24bc5bb8d9e6b82f5f16cc4ae921fcaf42cabdcb9bf939ca78767e1",
+     "bytes": 476455,
+     "content_sha256": "6fc1b77f042481ce859bbcd1624a221c96bf66fbcad46393993f6d6a72c790a4"
+    },
+    "meta/episodes/chunk-000/file-000.parquet": {
+     "sha256": "c5714dd5018ec013fac6610bd6bc7e97fc9ec79623b898ab8c4adddc3da61260",
+     "bytes": 76059,
+     "content_sha256": "3bd31de34859d039ab91504fc776622758a09f8c471bec598b390075b03a71c1"
+    },
+    "meta/info.json": {
+     "sha256": "aec8d0c7bd3d2dc693c160bd58f9fb6aabcbb24d4b28e2f09950a3aa6b246eef",
+     "bytes": 2623
+    },
+    "meta/stats.json": {
+     "sha256": "5f53e159022a2ecf14bb01dd0623fcc498bffa719a776f1ef1858c6098169b89",
+     "bytes": 5830
+    },
+    "meta/tasks.parquet": {
+     "sha256": "8703df66cb1d03b2e808ee069cbf816447a91ef59acad8f49e2834a2f4587f89",
+     "bytes": 2251,
+     "content_sha256": "dfa79e3d5486b403c4aca79b9f17b20c0a56a6cc68dc0daa81552126f8b50fd4"
+    }
+   }
+  }
+ },
+ "registry": {
+  "sha256": "db7a951ad7145e9946d7571442ca52c446eb0ac8a01208536c6e476deb46d716",
+  "files": {
+   "aloha.yaml": "2bf2ee0d373d876453cf5175f59911d9af178c272a07787362ae020d79bc5254",
+   "so100.yaml": "4f59c4868b78b88d1f293d5ab19a6e886a69dfa7b2824316e1f863ad24188209"
+  }
+ },
+ "menagerie_commit": [
+  "79a68d43c43bf2a2b281495be4c0fe7759506db2"
+ ],
+ "conversion": {
+  "target_hz": 30.0,
+  "pad_dim": 14
+ },
+ "counts": {
+  "aloha": {
+   "episodes": 50,
+   "rows": 33000,
+   "source_frames": 55000,
+   "skipped_episodes": []
+  },
+  "so100": {
+   "episodes": 50,
+   "rows": 19631,
+   "source_frames": 19631,
+   "skipped_episodes": []
+  }
+ },
+ "validation": {
+  "flag_severity": "warning",
+  "overall": [
+   {
+    "embodiment_id": "aloha",
+    "episodes": 50,
+    "flagged": 1,
+    "flagged_by_stage": {
+     "raw": 1,
+     "converted": 1,
+     "fk": 0
+    },
+    "flagged_episodes": [
+     "aloha:000039"
+    ]
+   },
+   {
+    "embodiment_id": "so100",
+    "episodes": 50,
+    "flagged": 0,
+    "flagged_by_stage": {
+     "raw": 0,
+     "converted": 0,
+     "fk": 0
+    },
+    "flagged_episodes": []
+   }
+  ],
+  "datasets": [
+   {
+    "embodiment_id": "aloha",
+    "stage": "raw",
+    "source_dataset": "lerobot/aloha_static_coffee",
+    "episodes": 50,
+    "flagged": 1,
+    "episodes_with_error": 0,
+    "episodes_by_check": {
+     "out_of_limits": 1,
+     "out_of_limits_within_tolerance": 5
+    },
+    "findings_by_check": {
+     "out_of_limits": 1,
+     "out_of_limits_within_tolerance": 8
+    },
+    "flagged_episodes": [
+     {
+      "episode_id": "aloha:000039",
+      "worst": "warning",
+      "checks": [
+       "out_of_limits"
+      ]
+     }
+    ]
+   },
+   {
+    "embodiment_id": "aloha",
+    "stage": "converted",
+    "source_dataset": "lerobot/aloha_static_coffee",
+    "episodes": 50,
+    "flagged": 1,
+    "episodes_with_error": 0,
+    "episodes_by_check": {
+     "out_of_limits": 1,
+     "out_of_limits_within_tolerance": 5
+    },
+    "findings_by_check": {
+     "out_of_limits": 1,
+     "out_of_limits_within_tolerance": 8
+    },
+    "flagged_episodes": [
+     {
+      "episode_id": "aloha:000039",
+      "worst": "warning",
+      "checks": [
+       "out_of_limits"
+      ]
+     }
+    ]
+   },
+   {
+    "embodiment_id": "aloha",
+    "stage": "fk",
+    "source_dataset": "lerobot/aloha_static_coffee",
+    "episodes": 50,
+    "flagged": 0,
+    "episodes_with_error": 0,
+    "episodes_by_check": {},
+    "findings_by_check": {},
+    "flagged_episodes": []
+   },
+   {
+    "embodiment_id": "so100",
+    "stage": "raw",
+    "source_dataset": "lerobot/svla_so100_pickplace",
+    "episodes": 50,
+    "flagged": 0,
+    "episodes_with_error": 0,
+    "episodes_by_check": {
+     "out_of_limits_within_tolerance": 5
+    },
+    "findings_by_check": {
+     "out_of_limits_within_tolerance": 9
+    },
+    "flagged_episodes": []
+   },
+   {
+    "embodiment_id": "so100",
+    "stage": "converted",
+    "source_dataset": "lerobot/svla_so100_pickplace",
+    "episodes": 50,
+    "flagged": 0,
+    "episodes_with_error": 0,
+    "episodes_by_check": {
+     "out_of_limits_within_tolerance": 5
+    },
+    "findings_by_check": {
+     "out_of_limits_within_tolerance": 9
+    },
+    "flagged_episodes": []
+   },
+   {
+    "embodiment_id": "so100",
+    "stage": "fk",
+    "source_dataset": "lerobot/svla_so100_pickplace",
+    "episodes": 50,
+    "flagged": 0,
+    "episodes_with_error": 0,
+    "episodes_by_check": {
+     "fk_ee_near_table": 11,
+     "fk_shallow_contact": 41
+    },
+    "findings_by_check": {
+     "fk_ee_near_table": 13,
+     "fk_shallow_contact": 44
+    },
+    "flagged_episodes": []
+   }
+  ],
+  "thresholds": {
+   "aloha": {
+    "max_joint_speed_rad_s": 6.0,
+    "max_joint_accel_rad_s2": 200.0,
+    "max_gripper_speed_per_s": 10.0,
+    "limit_tolerance_rad": 0.035,
+    "limit_tolerance_gripper": 0.05,
+    "max_ee_speed_m_s": 1.6,
+    "ee_below_table_margin_m": 0.03,
+    "max_penetration_m": 0.03,
+    "provenance": "About 2x the largest value seen in the clean recordings (scripts/validation_evidence.py), so normal teleoperation never triggers them, while a degrees-as-radians mix-up (57x) or a one-frame glitch does."
+   },
+   "so100": {
+    "max_joint_speed_rad_s": 6.0,
+    "max_joint_accel_rad_s2": 80.0,
+    "max_gripper_speed_per_s": 1.5,
+    "limit_tolerance_rad": 0.035,
+    "limit_tolerance_gripper": 0.05,
+    "max_ee_speed_m_s": 0.75,
+    "ee_below_table_margin_m": 0.03,
+    "max_penetration_m": 0.03,
+    "provenance": "About 2x the largest value seen in this robot's clean recordings (scripts/validation_evidence.py); a 57x unit error or a one-frame glitch exceeds them."
+   }
+  }
+ },
+ "gate": {
+  "max_flagged_fraction": 0.05,
+  "passed": false,
+  "rules": [
+   {
+    "rule": "no_errors_in_released_data",
+    "passed": true,
+    "detail": "no error-severity findings in converted or FK checks"
+   },
+   {
+    "rule": "flagged_fraction",
+    "passed": true,
+    "detail": "flagged episodes <= 5% per embodiment"
+   },
+   {
+    "rule": "registry_consistent",
+    "passed": true,
+    "detail": "registry matches MuJoCo models and dataset info.json"
+   },
+   {
+    "rule": "data_matches_registry",
+    "passed": false,
+    "detail": "aloha: data/unified/aloha.parquet was made with registry c419e8f5e7ab, current is db7a951ad714 (run `rdp convert`); so100: data/unified/so100.parquet was made with registry c419e8f5e7ab, current is db7a951ad714 (run `rdp convert`)"
+   },
+   {
+    "rule": "code_committed",
+    "passed": true,
+    "detail": "code at commit a23dbd68ea32, no uncommitted changes"
+   }
+  ]
+ },
+ "files": {
+  "data/aloha.parquet": {
+   "sha256": "545ff795b6c5086f78f59bba252fe229c70df4427ed4c2d35593f095b6ee07af",
+   "bytes": 2010334,
+   "content_sha256": "a7bc2854380e1f43d16c5bc98edf75607fcd7b3c7f7bccda234f9a2111ee7be8"
+  },
+  "data/aloha_conversion_log.json": {
+   "sha256": "d8a3941971a7c10a6ee2ea01f1036f4932eb60a8185ad44f4cdcafd4d96b0914",
+   "bytes": 10893
+  },
+  "data/so100.parquet": {
+   "sha256": "453b4d541cce9d9ac188bafb1d78ea168d43e496aa836d1f71415d4881926f01",
+   "bytes": 657821,
+   "content_sha256": "98c0b4a6c7403568eafacb816e61e4ea1fa3800f932ad95ed3fbdee11f3a8da5"
+  },
+  "data/so100_conversion_log.json": {
+   "sha256": "2b16986e0650dd1df2f9616dc8421d62abb231eaf93ad6ee95453ff0db77e700",
+   "bytes": 10843
+  },
+  "fk/aloha_ee_paths.parquet": {
+   "sha256": "12a8a03d2f81739dcad099f24b0629975e06bf77a3bcd31fb8a5521292aab241",
+   "bytes": 1923018,
+   "content_sha256": "6336e73b2dfdb44ae89ad3db117ab22b0e8b56ededef63d553351dad5a2cde65"
+  },
+  "fk/so100_ee_paths.parquet": {
+   "sha256": "5d42068e0d1eb7d442f47ac5c72f8ee15bfb81a6e216ed2bccffe5e244ab7de4",
+   "bytes": 472993,
+   "content_sha256": "de0c49d97e123a3420c647c3c7e5873486576df437e8363d8e2e110d22fbe795"
+  },
+  "reports/converted/aloha/episodes.csv": {
+   "sha256": "03312df9342745e55275ed2d7bb018309c46bc92419dbc58c9bb18d205720832",
+   "bytes": 2661
+  },
+  "reports/converted/aloha/episodes.json": {
+   "sha256": "f5b950e3af0d0e52788aa74477afd438ab250460764a8e4ba1a46d598c036f90",
+   "bytes": 16641
+  },
+  "reports/converted/aloha/findings.csv": {
+   "sha256": "a44993e7b6e13fe23ce4afd163a776ca1b8c0137b2fea62f87958f35d46ad7d9",
+   "bytes": 1489
+  },
+  "reports/converted/so100/episodes.csv": {
+   "sha256": "aae9674bfa12b60f78bac5f5bccd4af0936a5988f8ab8bce0fa4b01e808070d5",
+   "bytes": 2625
+  },
+  "reports/converted/so100/episodes.json": {
+   "sha256": "39406063fb261923991420f7a3b0bf1645f994d8d2da78439d3b358b34cbca59",
+   "bytes": 16333
+  },
+  "reports/converted/so100/findings.csv": {
+   "sha256": "05236da8402ad673f2537f28b948f5a45b0ed8d0953d71512d91aee021208bf7",
+   "bytes": 1408
+  },
+  "reports/fk/aloha/episodes.csv": {
+   "sha256": "4a50f41a35cea06b2616a1651137277a0745482d50a24b290fe8bf6d6db99dcd",
+   "bytes": 2498
+  },
+  "reports/fk/aloha/episodes.json": {
+   "sha256": "214e625512454be2b8c72ff60db68cefa833a39849667be71e7f73bd8917e580",
+   "bytes": 13494
+  },
+  "reports/fk/aloha/findings.csv": {
+   "sha256": "21490eb3eb095e7401a41219e6b95bf393e2b870fa1fd1ac9e48da2edecfbed6",
+   "bytes": 69
+  },
+  "reports/fk/so100/episodes.csv": {
+   "sha256": "69ed901e1e0583b63b9900d7a74916cee735ab81155abc2267cb77983dbb46e3",
+   "bytes": 3400
+  },
+  "reports/fk/so100/episodes.json": {
+   "sha256": "2dcbfde7c295f81141da1ff873c8f5f284f48c3d3693828b3a1572a419c82406",
+   "bytes": 30769
+  },
+  "reports/fk/so100/findings.csv": {
+   "sha256": "3c0405af8bb5bc341fad697f9e56dd47ac46881bb50a38a6f1c8cbf96c3856d8",
+   "bytes": 6573
+  },
+  "reports/raw/aloha/episodes.csv": {
+   "sha256": "090e77eb9bae2a7fd6ba0771a67b205a8522d2132fac34a7135704d8ec8e80a3",
+   "bytes": 2668
+  },
+  "reports/raw/aloha/episodes.json": {
+   "sha256": "d09ff86c6dbb352597fcc076fa20faaa13b97d54bb315608add3434237734c8a",
+   "bytes": 16688
+  },
+  "reports/raw/aloha/findings.csv": {
+   "sha256": "98b443963c465811ec59b46ad23592df7cc5a75adb52be9b400ed4ca84eb1a53",
+   "bytes": 1494
+  },
+  "reports/raw/so100/episodes.csv": {
+   "sha256": "aae9674bfa12b60f78bac5f5bccd4af0936a5988f8ab8bce0fa4b01e808070d5",
+   "bytes": 2625
+  },
+  "reports/raw/so100/episodes.json": {
+   "sha256": "5c3da2d2d21965558dac83cad5b6c1ad0bb2aa2bacc85e20ba3b09f344a212c0",
+   "bytes": 16498
+  },
+  "reports/raw/so100/findings.csv": {
+   "sha256": "fee55098c52e236890e44b9a1b18d99e50031148b3431b859353ede3d1415fc4",
+   "bytes": 1408
+  },
+  "reports/summary.html": {
+   "sha256": "f9029656e3e3f30cac1b352636368ed1c1c5d447cd1ca671489c43e4c7267313",
+   "bytes": 3805
+  },
+  "reports/summary.json": {
+   "sha256": "f055c31a8c76dfc4c8a711b05b570cbb7c66a3c24165cef284c158aa7a9eb7c1",
+   "bytes": 3790
+  },
+  "reports/summary.md": {
+   "sha256": "497c9ac8465854ef06daa3201f3cbaeed0a0797220bbc24757e089ccb849c18a",
+   "bytes": 2734
+  }
+ }
+}

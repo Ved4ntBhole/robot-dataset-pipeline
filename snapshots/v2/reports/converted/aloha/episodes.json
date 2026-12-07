@@ -1,0 +1,663 @@
+{
+ "embodiment_id": "aloha",
+ "stage": "converted",
+ "source_dataset": "lerobot/aloha_static_coffee",
+ "episodes": [
+  {
+   "episode_id": "aloha:000000",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.147564291954048,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000001",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.592415809631357,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000002",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1628600358964243,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000003",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9021597132087835,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000004",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.994181275367744,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000005",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0248568058013987,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000006",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.856124401092536,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000007",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.147565186023605,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000008",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0248442329466414,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000009",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.009522169828422,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000010",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.4112693071365408,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000011",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6566619276999603,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000012",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.699805200099883,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000013",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.718122065067389,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000014",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.7027100920677245,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000015",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9174826145172188,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000016",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9941633939743113,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000017",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6259899735451668,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000017",
+     "frame_start": 3,
+     "frame_end": 478,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0030 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "aloha:000018",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.349906176328664,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000019",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.7794275283813539,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000020",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.3805454969406912,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000021",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.626019477844244,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000022",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6873401403426285,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000023",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1782648563385085,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000024",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6873866319656432,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000025",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.5799623727797676,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000026",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.423685193061837,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000027",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9021341204643316,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000028",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.7333900928497377,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000029",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6106870770454464,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000030",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.564624607562941,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000031",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.5646612644195612,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000032",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.656745076179422,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000033",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.840847264975414,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000034",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0095022767782282,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000034",
+     "frame_start": 5,
+     "frame_end": 469,
+     "message": "state.right_gripper outside [0.000, 1.000] by at most 0.0030 (within tolerance)",
+     "signal": "state",
+     "joint": "right_gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000034",
+     "frame_start": 3,
+     "frame_end": 468,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0154 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "aloha:000035",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6413538902997153,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000036",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.5799963474273737,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000037",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6567012667655563,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000038",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.4879590272903496,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000039",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.3805522024630814,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000039",
+     "frame_start": 565,
+     "frame_end": 624,
+     "message": "state.right_gripper outside [0.000, 1.000] by at most 0.0172 (within tolerance)",
+     "signal": "state",
+     "joint": "right_gripper"
+    },
+    {
+     "check": "out_of_limits",
+     "severity": "warning",
+     "episode_id": "aloha:000039",
+     "frame_start": 566,
+     "frame_end": 614,
+     "message": "action.right_gripper outside [0.000, 1.000] by up to 0.053 (tolerance 0.05)",
+     "signal": "action",
+     "joint": "right_gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000039",
+     "frame_start": 563,
+     "frame_end": 565,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0494 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000039",
+     "frame_start": 615,
+     "frame_end": 623,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0494 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    }
+   ],
+   "flagged": true,
+   "worst_severity": "warning",
+   "checks": [
+    "out_of_limits",
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "aloha:000040",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1782786585391807,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000041",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.3038817048072862,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000041",
+     "frame_start": 565,
+     "frame_end": 614,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0077 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "aloha:000042",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.718027293682196,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000043",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.718019917607222,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000044",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.595349311828619,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "aloha:000044",
+     "frame_start": 503,
+     "frame_end": 562,
+     "message": "action.right_gripper outside [0.000, 1.000] by at most 0.0046 (within tolerance)",
+     "signal": "action",
+     "joint": "right_gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "aloha:000045",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6567008197307205,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000046",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9634974747896263,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000047",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.948150098323829,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000048",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9941665232180557,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "aloha:000049",
+   "n_frames": 660,
+   "duration_s": 21.966666666666665,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.687372326850897,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  }
+ ]
+}

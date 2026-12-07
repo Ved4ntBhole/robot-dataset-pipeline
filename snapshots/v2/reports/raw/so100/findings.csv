@@ -1,0 +1,10 @@
+episode_id,check,severity,frame_start,frame_end,signal,joint,message
+so100:000009,out_of_limits_within_tolerance,info,331,331,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)"
+so100:000009,out_of_limits_within_tolerance,info,347,347,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)"
+so100:000029,out_of_limits_within_tolerance,info,354,354,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0021 (within tolerance)"
+so100:000031,out_of_limits_within_tolerance,info,318,323,state,wrist_flex,"state.wrist_flex outside [-1.660, 1.660] by at most 0.0105 (within tolerance)"
+so100:000031,out_of_limits_within_tolerance,info,315,320,action,wrist_flex,"action.wrist_flex outside [-1.660, 1.660] by at most 0.0258 (within tolerance)"
+so100:000042,out_of_limits_within_tolerance,info,384,384,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0007 (within tolerance)"
+so100:000043,out_of_limits_within_tolerance,info,340,340,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)"
+so100:000043,out_of_limits_within_tolerance,info,343,344,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)"
+so100:000043,out_of_limits_within_tolerance,info,348,348,state,gripper,"state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)"

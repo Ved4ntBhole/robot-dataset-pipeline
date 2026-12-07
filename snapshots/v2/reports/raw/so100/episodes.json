@@ -1,0 +1,662 @@
+{
+ "embodiment_id": "so100",
+ "stage": "raw",
+ "source_dataset": "lerobot/svla_so100_pickplace",
+ "episodes": [
+  {
+   "episode_id": "so100:000000",
+   "n_frames": 454,
+   "duration_s": 15.100000381469727,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.024842088249733,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000001",
+   "n_frames": 468,
+   "duration_s": 15.566666603088379,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.0708612266190367,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000002",
+   "n_frames": 420,
+   "duration_s": 13.966666221618652,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8867981684902908,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000003",
+   "n_frames": 416,
+   "duration_s": 13.833333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.6106583226712716,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000004",
+   "n_frames": 401,
+   "duration_s": 13.333333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9328176360144358,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000005",
+   "n_frames": 354,
+   "duration_s": 11.766666412353516,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.7487397659178292,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000006",
+   "n_frames": 357,
+   "duration_s": 11.866666793823242,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.978837103538594,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000007",
+   "n_frames": 351,
+   "duration_s": 11.666666984558105,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.254937780096291,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000008",
+   "n_frames": 368,
+   "duration_s": 12.233333587646484,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.7487397659178292,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000009",
+   "n_frames": 388,
+   "duration_s": 12.899999618530273,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9328452856144116,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000009",
+     "frame_start": 331,
+     "frame_end": 331,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000009",
+     "frame_start": 347,
+     "frame_end": 347,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "so100:000010",
+   "n_frames": 364,
+   "duration_s": 12.100000381469727,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8407787009661458,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000011",
+   "n_frames": 377,
+   "duration_s": 12.533333778381348,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8408050339184892,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000012",
+   "n_frames": 369,
+   "duration_s": 12.266666412353516,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.1169257890062565,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000013",
+   "n_frames": 357,
+   "duration_s": 11.866666793823242,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.162914973635214,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000014",
+   "n_frames": 375,
+   "duration_s": 12.466666221618652,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.6567245305266394,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000015",
+   "n_frames": 384,
+   "duration_s": 12.766666412353516,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.3930123112559922,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000016",
+   "n_frames": 365,
+   "duration_s": 12.133333206176758,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.7487647822225636,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000017",
+   "n_frames": 409,
+   "duration_s": 13.600000381469727,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.5770901813525855,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000018",
+   "n_frames": 385,
+   "duration_s": 12.800000190734863,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.6567008308695126,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000019",
+   "n_frames": 367,
+   "duration_s": 12.199999809265137,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9788087964247099,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000020",
+   "n_frames": 366,
+   "duration_s": 12.166666984558105,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.1629149736352273,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000021",
+   "n_frames": 370,
+   "duration_s": 12.300000190734863,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8867711779863516,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000022",
+   "n_frames": 387,
+   "duration_s": 12.866666793823242,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8408050339184876,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000023",
+   "n_frames": 375,
+   "duration_s": 12.466666221618652,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.0708760385868974,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000024",
+   "n_frames": 365,
+   "duration_s": 12.133333206176758,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.1628840333014265,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000025",
+   "n_frames": 408,
+   "duration_s": 13.566666603088379,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.8867846731417954,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000026",
+   "n_frames": 353,
+   "duration_s": 11.733333587646484,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.162914973635214,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000027",
+   "n_frames": 326,
+   "duration_s": 10.833333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.3009733762076623,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000028",
+   "n_frames": 378,
+   "duration_s": 12.566666603088379,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9328176360144491,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000029",
+   "n_frames": 374,
+   "duration_s": 12.433333396911621,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.438996888616503,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000029",
+     "frame_start": 354,
+     "frame_end": 354,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0021 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "so100:000030",
+   "n_frames": 418,
+   "duration_s": 13.899999618530273,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.3930123112559656,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000031",
+   "n_frames": 575,
+   "duration_s": 19.133333206176758,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.2089028425206054,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000031",
+     "frame_start": 318,
+     "frame_end": 323,
+     "message": "state.wrist_flex outside [-1.660, 1.660] by at most 0.0105 (within tolerance)",
+     "signal": "state",
+     "joint": "wrist_flex"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000031",
+     "frame_start": 315,
+     "frame_end": 320,
+     "message": "action.wrist_flex outside [-1.660, 1.660] by at most 0.0258 (within tolerance)",
+     "signal": "action",
+     "joint": "wrist_flex"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "so100:000032",
+   "n_frames": 416,
+   "duration_s": 13.833333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.208918641726974,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000033",
+   "n_frames": 425,
+   "duration_s": 14.133333206176758,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9788371035386074,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000034",
+   "n_frames": 376,
+   "duration_s": 12.5,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.853206986497522,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000035",
+   "n_frames": 393,
+   "duration_s": 13.066666603088379,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.0708760385869107,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000036",
+   "n_frames": 440,
+   "duration_s": 14.633333206176758,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.0248855373103356,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000037",
+   "n_frames": 382,
+   "duration_s": 12.699999809265137,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.346992843731834,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000038",
+   "n_frames": 402,
+   "duration_s": 13.366666793823242,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.3009733762076756,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000039",
+   "n_frames": 341,
+   "duration_s": 11.333333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.9452459215458253,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000040",
+   "n_frames": 473,
+   "duration_s": 15.733333587646484,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.6567245305266394,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000041",
+   "n_frames": 475,
+   "duration_s": 15.800000190734863,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9328038115111257,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000042",
+   "n_frames": 417,
+   "duration_s": 13.866666793823242,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.3930123112559922,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000042",
+     "frame_start": 384,
+     "frame_end": 384,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0007 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "so100:000043",
+   "n_frames": 423,
+   "duration_s": 14.066666603088379,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.5186424282970643,
+   "findings": [
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000043",
+     "frame_start": 340,
+     "frame_end": 340,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000043",
+     "frame_start": 343,
+     "frame_end": 344,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    },
+    {
+     "check": "out_of_limits_within_tolerance",
+     "severity": "info",
+     "episode_id": "so100:000043",
+     "frame_start": 348,
+     "frame_end": 348,
+     "message": "state.gripper outside [0.000, 1.000] by at most 0.0014 (within tolerance)",
+     "signal": "state",
+     "joint": "gripper"
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "out_of_limits_within_tolerance"
+   ]
+  },
+  {
+   "episode_id": "so100:000044",
+   "n_frames": 367,
+   "duration_s": 12.199999809265137,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.0708464148630665,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000045",
+   "n_frames": 351,
+   "duration_s": 11.666666984558105,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.4390317787801505,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000046",
+   "n_frames": 346,
+   "duration_s": 11.5,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.162914973635214,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000047",
+   "n_frames": 418,
+   "duration_s": 13.899999618530273,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 1.9328176360144358,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000048",
+   "n_frames": 361,
+   "duration_s": 12.0,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.5310707138284405,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000049",
+   "n_frames": 401,
+   "duration_s": 13.333333015441895,
+   "measured_hz": 30.000028610256777,
+   "max_joint_speed_rad_s": 2.024827605643889,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  }
+ ]
+}

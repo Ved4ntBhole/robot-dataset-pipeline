@@ -1,0 +1,1261 @@
+{
+ "embodiment_id": "so100",
+ "stage": "fk",
+ "source_dataset": "lerobot/svla_so100_pickplace",
+ "episodes": [
+  {
+   "episode_id": "so100:000000",
+   "n_frames": 454,
+   "duration_s": 15.1,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.024846076965339,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000000",
+     "frame_start": 168,
+     "frame_end": 182,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000001",
+   "n_frames": 468,
+   "duration_s": 15.566666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.070865631103523,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000001",
+     "frame_start": 168,
+     "frame_end": 183,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000002",
+   "n_frames": 420,
+   "duration_s": 13.966666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.886801719665509,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000002",
+     "frame_start": 159,
+     "frame_end": 166,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000003",
+   "n_frames": 416,
+   "duration_s": 13.833333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6106629371643124,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000003",
+     "frame_start": 174,
+     "frame_end": 189,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000004",
+   "n_frames": 401,
+   "duration_s": 13.333333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9328141212463448,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000004",
+     "frame_start": 136,
+     "frame_end": 142,
+     "message": "main end-effector up to 3.3 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000004",
+     "frame_start": 132,
+     "frame_end": 148,
+     "message": "environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000005",
+   "n_frames": 354,
+   "duration_s": 11.766666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.7487430572509828,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000005",
+     "frame_start": 132,
+     "frame_end": 138,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000006",
+   "n_frames": 357,
+   "duration_s": 11.866666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9788336753845286,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000006",
+     "frame_start": 148,
+     "frame_end": 156,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000007",
+   "n_frames": 351,
+   "duration_s": 11.666666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.254936695098885,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000008",
+   "n_frames": 368,
+   "duration_s": 12.233333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.7487359046936097,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000008",
+     "frame_start": 152,
+     "frame_end": 159,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000009",
+   "n_frames": 388,
+   "duration_s": 12.9,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.932842731475837,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000009",
+     "frame_start": 153,
+     "frame_end": 168,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000010",
+   "n_frames": 364,
+   "duration_s": 12.1,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.8407821655273502,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000010",
+     "frame_start": 204,
+     "frame_end": 207,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000011",
+   "n_frames": 377,
+   "duration_s": 12.533333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.8408027291297977,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000011",
+     "frame_start": 173,
+     "frame_end": 187,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000012",
+   "n_frames": 369,
+   "duration_s": 12.266666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.116920948028572,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000012",
+     "frame_start": 162,
+     "frame_end": 174,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000013",
+   "n_frames": 357,
+   "duration_s": 11.866666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1629118919372634,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000014",
+   "n_frames": 375,
+   "duration_s": 12.466666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.656721830368048,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000014",
+     "frame_start": 158,
+     "frame_end": 174,
+     "message": "main end-effector up to 1.9 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000014",
+     "frame_start": 148,
+     "frame_end": 181,
+     "message": "environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000015",
+   "n_frames": 384,
+   "duration_s": 12.766666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.3930168151855553,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000016",
+   "n_frames": 365,
+   "duration_s": 12.133333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.748764514923102,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000016",
+     "frame_start": 167,
+     "frame_end": 183,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000017",
+   "n_frames": 409,
+   "duration_s": 13.6,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.5770950317382906,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000017",
+     "frame_start": 180,
+     "frame_end": 196,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000018",
+   "n_frames": 385,
+   "duration_s": 12.8,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6567039489746154,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000018",
+     "frame_start": 181,
+     "frame_end": 191,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000019",
+   "n_frames": 367,
+   "duration_s": 12.2,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.978808641433723,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000019",
+     "frame_start": 153,
+     "frame_end": 166,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000020",
+   "n_frames": 366,
+   "duration_s": 12.166666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1629118919372634,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000020",
+     "frame_start": 166,
+     "frame_end": 172,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000021",
+   "n_frames": 370,
+   "duration_s": 12.3,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.8867713212966986,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000021",
+     "frame_start": 174,
+     "frame_end": 179,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000022",
+   "n_frames": 387,
+   "duration_s": 12.866666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.8408036231994693,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000022",
+     "frame_start": 157,
+     "frame_end": 177,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000023",
+   "n_frames": 375,
+   "duration_s": 12.466666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.070872783660896,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000024",
+   "n_frames": 365,
+   "duration_s": 12.133333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1628850698471145,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000025",
+   "n_frames": 408,
+   "duration_s": 13.566666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.886787414550788,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000025",
+     "frame_start": 168,
+     "frame_end": 208,
+     "message": "environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000026",
+   "n_frames": 353,
+   "duration_s": 11.733333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1629190444946076,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000026",
+     "frame_start": 160,
+     "frame_end": 171,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000027",
+   "n_frames": 326,
+   "duration_s": 10.833333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.3009705543518146,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000027",
+     "frame_start": 149,
+     "frame_end": 150,
+     "message": "main end-effector up to 0.1 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000027",
+     "frame_start": 152,
+     "frame_end": 152,
+     "message": "main end-effector up to 0.1 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000027",
+     "frame_start": 143,
+     "frame_end": 158,
+     "message": "environment overlap up to 10 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000028",
+   "n_frames": 378,
+   "duration_s": 12.566666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9328212738037178,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000029",
+   "n_frames": 374,
+   "duration_s": 12.433333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.4389970302581876,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000030",
+   "n_frames": 418,
+   "duration_s": 13.9,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.3930096626281823,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000031",
+   "n_frames": 575,
+   "duration_s": 19.133333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.2089028358459553,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000031",
+     "frame_start": 252,
+     "frame_end": 259,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000032",
+   "n_frames": 416,
+   "duration_s": 13.833333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.2089171409607014,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000032",
+     "frame_start": 168,
+     "frame_end": 178,
+     "message": "main end-effector up to 0.6 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000032",
+     "frame_start": 183,
+     "frame_end": 185,
+     "message": "main end-effector up to 0.6 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000032",
+     "frame_start": 166,
+     "frame_end": 191,
+     "message": "environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000033",
+   "n_frames": 425,
+   "duration_s": 14.133333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9788336753845022,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000033",
+     "frame_start": 195,
+     "frame_end": 218,
+     "message": "environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000034",
+   "n_frames": 376,
+   "duration_s": 12.5,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.853212356567355,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000034",
+     "frame_start": 179,
+     "frame_end": 180,
+     "message": "main end-effector up to 0.2 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000034",
+     "frame_start": 168,
+     "frame_end": 189,
+     "message": "environment overlap up to 11 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000035",
+   "n_frames": 393,
+   "duration_s": 13.066666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0708799362182693,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000035",
+     "frame_start": 173,
+     "frame_end": 184,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000036",
+   "n_frames": 440,
+   "duration_s": 14.633333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0248845219612193,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000036",
+     "frame_start": 142,
+     "frame_end": 145,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000036",
+     "frame_start": 155,
+     "frame_end": 161,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000036",
+     "frame_start": 168,
+     "frame_end": 170,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000036",
+     "frame_start": 178,
+     "frame_end": 197,
+     "message": "environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000037",
+   "n_frames": 382,
+   "duration_s": 12.7,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.3469901084899987,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000037",
+     "frame_start": 195,
+     "frame_end": 196,
+     "message": "environment overlap up to 5 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000038",
+   "n_frames": 402,
+   "duration_s": 13.366666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.300970554351784,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000038",
+     "frame_start": 202,
+     "frame_end": 203,
+     "message": "environment overlap up to 5 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000039",
+   "n_frames": 341,
+   "duration_s": 11.333333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.9452443122863876,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000039",
+     "frame_start": 167,
+     "frame_end": 184,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000040",
+   "n_frames": 473,
+   "duration_s": 15.733333333333333,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.6567254066467345,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000040",
+     "frame_start": 250,
+     "frame_end": 263,
+     "message": "environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000041",
+   "n_frames": 475,
+   "duration_s": 15.8,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9328069686889717,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000041",
+     "frame_start": 188,
+     "frame_end": 207,
+     "message": "main end-effector up to 2.4 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000041",
+     "frame_start": 184,
+     "frame_end": 220,
+     "message": "environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000042",
+   "n_frames": 417,
+   "duration_s": 13.866666666666667,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.3930168151855553,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000042",
+     "frame_start": 207,
+     "frame_end": 222,
+     "message": "environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000043",
+   "n_frames": 423,
+   "duration_s": 14.066666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.518645286560064,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000043",
+     "frame_start": 181,
+     "frame_end": 203,
+     "message": "main end-effector up to 3.5 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000043",
+     "frame_start": 171,
+     "frame_end": 205,
+     "message": "environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000044",
+   "n_frames": 367,
+   "duration_s": 12.2,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0708459615707473,
+   "findings": [],
+   "flagged": false,
+   "worst_severity": null,
+   "checks": []
+  },
+  {
+   "episode_id": "so100:000045",
+   "n_frames": 351,
+   "duration_s": 11.666666666666666,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.4390292167663663,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000045",
+     "frame_start": 158,
+     "frame_end": 168,
+     "message": "main end-effector up to 2.3 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000045",
+     "frame_start": 152,
+     "frame_end": 171,
+     "message": "environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000046",
+   "n_frames": 346,
+   "duration_s": 11.5,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.1629118919372634,
+   "findings": [
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000046",
+     "frame_start": 155,
+     "frame_end": 181,
+     "message": "environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000047",
+   "n_frames": 418,
+   "duration_s": 13.9,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 1.9328141212463448,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000047",
+     "frame_start": 161,
+     "frame_end": 213,
+     "message": "main end-effector up to 5.4 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000047",
+     "frame_start": 159,
+     "frame_end": 215,
+     "message": "environment overlap up to 16 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000048",
+   "n_frames": 361,
+   "duration_s": 12.0,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.5310683250427335,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000048",
+     "frame_start": 175,
+     "frame_end": 205,
+     "message": "main end-effector up to 4.5 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000048",
+     "frame_start": 165,
+     "frame_end": 206,
+     "message": "environment overlap up to 15 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  },
+  {
+   "episode_id": "so100:000049",
+   "n_frames": 401,
+   "duration_s": 13.333333333333334,
+   "measured_hz": 30.000000000000107,
+   "max_joint_speed_rad_s": 2.0248264074325633,
+   "findings": [
+    {
+     "check": "fk_ee_near_table",
+     "severity": "info",
+     "episode_id": "so100:000049",
+     "frame_start": 158,
+     "frame_end": 188,
+     "message": "main end-effector up to 4.0 mm below the table (within margin)",
+     "signal": "state",
+     "joint": "main"
+    },
+    {
+     "check": "fk_shallow_contact",
+     "severity": "info",
+     "episode_id": "so100:000049",
+     "frame_start": 153,
+     "frame_end": 225,
+     "message": "environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm",
+     "signal": "",
+     "joint": ""
+    }
+   ],
+   "flagged": false,
+   "worst_severity": "info",
+   "checks": [
+    "fk_ee_near_table",
+    "fk_shallow_contact"
+   ]
+  }
+ ]
+}

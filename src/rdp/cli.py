@@ -180,6 +180,10 @@ def verify(
     failures = [p for p in problems if not p.startswith("note:")]
     for p in problems:
         typer.echo(f"   {'' if p.startswith('note:') else '! '}{p}")
+    if any(p.startswith("missing:") and p.endswith(".parquet") for p in problems) and not reproduce:
+        typer.echo("   hint: Parquet files are not stored in git. In a fresh clone run `rdp download` and then
+"
+                   f"         `rdp verify {version} --reproduce` to rebuild the data and compare it with the manifest.")
     typer.echo("verify: " + ("FAILED" if failures else "OK" + (" (reproduced from raw data)" if reproduce else "")))
     raise typer.Exit(code=1 if failures else 0)
 

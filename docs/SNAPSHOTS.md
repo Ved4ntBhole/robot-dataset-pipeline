@@ -1,0 +1,81 @@
+# Versioned snapshots and the release gate
+
+Code: `src/rdp/snapshot.py`. Tests: `tests/test_snapshot.py`.
+
+```powershell
+rdp snapshot                     # freeze current data + fresh validation into snapshots/vN; exit 1 if rejected
+rdp verify v2                    # recompute every hash; fail on any changed / missing / extra file
+rdp verify v2 --reproduce        # also re-convert from raw data and compare with the snapshot
+```
+
+## What a snapshot contains
+
+```
+snapshots/v2/
+  manifest.json          everything below, plus provenance (committed to git)
+  manifest.sha256        hash of manifest.json (committed)
+  data/aloha.parquet     unified data (NOT in git: large, and reproducible)
+  data/so100.parquet
+  data/*_conversion_log.json   (committed)
+  fk/*_ee_paths.parquet  end-effector paths (NOT in git)
+  reports/               validation reports, freshly run on exactly this data (committed)
+```
+
+Snapshots are **immutable**. `rdp snapshot` never overwrites an existing version; it builds in a
+temporary folder and renames it into place, so a crash can't leave a half-written `vN`.
+**Validation is re-run inside `rdp snapshot`**, so the reports always describe the data next to
+them, never an older run.
+
+## manifest.json
+
+| key | contents | why |
+|---|---|---|
+| `snapshot`, `status`, `created_utc` | version, `released`/`rejected`, time | identity |
+| `code` | git commit, whether code differed from it, which files | which code made this |
+| `environment` | Python, platform, numpy, pandas, pyarrow, mujoco, huggingface_hub versions | library changes can change output |
+| `sources` | per dataset: Hub repo, pinned revision, codebase version, **SHA-256 of every raw file** | proves which input bytes were used |
+| `registry` | combined hash + per-file hashes | units, offsets and thresholds are part of the recipe |
+| `menagerie_commit` | MuJoCo model version | FK results depend on the model |
+| `conversion` | target rate, pad size | key conversion parameters |
+| `counts` | per dataset: episodes, rows, source frames, skipped episodes | quick sanity check and release notes |
+| `validation` | the full validation summary (overall + per stage, per check, flagged episode ids) | quality at release time |
+| `gate` | every rule with pass/fail and detail | why it was released or rejected |
+| `files` | per file: `sha256`, `bytes`, and for Parquet a `content_sha256` | integrity |
+
+**Two hashes for Parquet.** `sha256` is the exact file bytes. `content_sha256` hashes only the
+table's values (schema metadata removed), so `--reproduce` can tell "same data, different file
+encoding" (for example, a different pyarrow version) apart from "different data".
+
+**Hashes catch accidents, not attackers.** They detect a rewritten, truncated, partially copied or
+hand-edited file. Someone deliberately editing both a file and the manifest wouldn't be caught;
+that would need signing (for example, a signed git tag or a GPG signature on `manifest.sha256`).
+
+## Release gate
+
+A snapshot is **released** only if every rule passes; otherwise it's kept, marked `rejected`, for
+inspection.
+
+| rule | passes when | why |
+|---|---|---|
+| `no_errors_in_released_data` | no `error` finding in converted or FK checks | errors mean data that can't be right (NaN, time backwards, impossible units, broken padding) |
+| `flagged_fraction` | ≤ 5% of each embodiment's episodes flagged | a few borderline episodes are normal and get listed for review; a systematic bug (wrong unit, wrong sign) flags most episodes and must block |
+| `registry_consistent` | registry matches the MuJoCo models and each dataset's `info.json` | the recipe must agree with its inputs |
+| `data_matches_registry` | the unified files were converted with the current registry (hash in the Parquet footer) | stops releasing data made with an older recipe |
+| `code_committed` | no uncommitted changes outside `data/` and `snapshots/` | the recorded commit must actually be the code that ran |
+
+Flagged episodes are **not removed**. They're released and listed in
+`manifest.validation.overall[].flagged_episodes`, so a training job can exclude them or a reviewer
+can check them. Removing them silently would hide information.
+
+## History
+
+| version | status | why |
+|---|---|---|
+| v1 | rejected | `data_matches_registry` failed: the unified data had been converted before the FK thresholds were added to the registry. The gate caught a real stale-data mistake on its first run. Kept as a record. |
+| v2 | released | all rules pass; 1 of 100 episodes flagged (`aloha:000039`); `rdp verify v2 --reproduce` rebuilds byte-identical data from the raw files |
+
+## In a fresh clone
+
+The Parquet files aren't in git, so `rdp verify v2` reports them missing. Run `rdp fetch-models`,
+`rdp download`, then `rdp verify v2 --reproduce`: this checks the raw files' hashes against the
+manifest, re-converts, and compares content hashes with the snapshot.

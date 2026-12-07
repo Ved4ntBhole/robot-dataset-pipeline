@@ -1,0 +1,58 @@
+episode_id,check,severity,frame_start,frame_end,signal,joint,message
+so100:000000,fk_shallow_contact,info,168,182,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000001,fk_shallow_contact,info,168,183,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000002,fk_shallow_contact,info,159,166,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000003,fk_shallow_contact,info,174,189,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000004,fk_ee_near_table,info,136,142,state,main,main end-effector up to 3.3 mm below the table (within margin)
+so100:000004,fk_shallow_contact,info,132,148,,,"environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm"
+so100:000005,fk_shallow_contact,info,132,138,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000006,fk_shallow_contact,info,148,156,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000008,fk_shallow_contact,info,152,159,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000009,fk_shallow_contact,info,153,168,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000010,fk_shallow_contact,info,204,207,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000011,fk_shallow_contact,info,173,187,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000012,fk_shallow_contact,info,162,174,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000014,fk_ee_near_table,info,158,174,state,main,main end-effector up to 1.9 mm below the table (within margin)
+so100:000014,fk_shallow_contact,info,148,181,,,"environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm"
+so100:000016,fk_shallow_contact,info,167,183,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000017,fk_shallow_contact,info,180,196,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000018,fk_shallow_contact,info,181,191,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000019,fk_shallow_contact,info,153,166,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000020,fk_shallow_contact,info,166,172,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000021,fk_shallow_contact,info,174,179,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000022,fk_shallow_contact,info,157,177,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000025,fk_shallow_contact,info,168,208,,,"environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm"
+so100:000026,fk_shallow_contact,info,160,171,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000027,fk_ee_near_table,info,149,150,state,main,main end-effector up to 0.1 mm below the table (within margin)
+so100:000027,fk_ee_near_table,info,152,152,state,main,main end-effector up to 0.1 mm below the table (within margin)
+so100:000027,fk_shallow_contact,info,143,158,,,"environment overlap up to 10 mm (world / Fixed_Jaw), within 3 cm"
+so100:000031,fk_shallow_contact,info,252,259,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000032,fk_ee_near_table,info,168,178,state,main,main end-effector up to 0.6 mm below the table (within margin)
+so100:000032,fk_ee_near_table,info,183,185,state,main,main end-effector up to 0.6 mm below the table (within margin)
+so100:000032,fk_shallow_contact,info,166,191,,,"environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm"
+so100:000033,fk_shallow_contact,info,195,218,,,"environment overlap up to 6 mm (world / Fixed_Jaw), within 3 cm"
+so100:000034,fk_ee_near_table,info,179,180,state,main,main end-effector up to 0.2 mm below the table (within margin)
+so100:000034,fk_shallow_contact,info,168,189,,,"environment overlap up to 11 mm (world / Fixed_Jaw), within 3 cm"
+so100:000035,fk_shallow_contact,info,173,184,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000036,fk_shallow_contact,info,142,145,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000036,fk_shallow_contact,info,155,161,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000036,fk_shallow_contact,info,168,170,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000036,fk_shallow_contact,info,178,197,,,"environment overlap up to 7 mm (world / Fixed_Jaw), within 3 cm"
+so100:000037,fk_shallow_contact,info,195,196,,,"environment overlap up to 5 mm (world / Fixed_Jaw), within 3 cm"
+so100:000038,fk_shallow_contact,info,202,203,,,"environment overlap up to 5 mm (world / Fixed_Jaw), within 3 cm"
+so100:000039,fk_shallow_contact,info,167,184,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000040,fk_shallow_contact,info,250,263,,,"environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm"
+so100:000041,fk_ee_near_table,info,188,207,state,main,main end-effector up to 2.4 mm below the table (within margin)
+so100:000041,fk_shallow_contact,info,184,220,,,"environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm"
+so100:000042,fk_shallow_contact,info,207,222,,,"environment overlap up to 9 mm (world / Fixed_Jaw), within 3 cm"
+so100:000043,fk_ee_near_table,info,181,203,state,main,main end-effector up to 3.5 mm below the table (within margin)
+so100:000043,fk_shallow_contact,info,171,205,,,"environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm"
+so100:000045,fk_ee_near_table,info,158,168,state,main,main end-effector up to 2.3 mm below the table (within margin)
+so100:000045,fk_shallow_contact,info,152,171,,,"environment overlap up to 12 mm (world / Fixed_Jaw), within 3 cm"
+so100:000046,fk_shallow_contact,info,155,181,,,"environment overlap up to 8 mm (world / Fixed_Jaw), within 3 cm"
+so100:000047,fk_ee_near_table,info,161,213,state,main,main end-effector up to 5.4 mm below the table (within margin)
+so100:000047,fk_shallow_contact,info,159,215,,,"environment overlap up to 16 mm (world / Fixed_Jaw), within 3 cm"
+so100:000048,fk_ee_near_table,info,175,205,state,main,main end-effector up to 4.5 mm below the table (within margin)
+so100:000048,fk_shallow_contact,info,165,206,,,"environment overlap up to 15 mm (world / Fixed_Jaw), within 3 cm"
+so100:000049,fk_ee_near_table,info,158,188,state,main,main end-effector up to 4.0 mm below the table (within margin)
+so100:000049,fk_shallow_contact,info,153,225,,,"environment overlap up to 14 mm (world / Fixed_Jaw), within 3 cm"

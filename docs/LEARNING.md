@@ -179,3 +179,35 @@ recorded end-effector pose.
 **Offscreen rendering.** `mujoco.Renderer` draws the scene into an image without opening a window
 (an OpenGL context). That's how the README GIFs are made. The interactive `mujoco.viewer` is for
 people.
+
+## Phase 6: Versioning, hashing and release gates
+
+**Why version datasets?** A model trained in March on "the dataset" can't be reproduced in June if
+the dataset changed in between. A version names one exact, frozen set of bytes, so a training
+run, a bug report or a paper can say "v2" and everyone means the same thing.
+
+**Cryptographic hashes (SHA-256).** A function that turns any file into a 64-hex-character
+fingerprint. Change a single bit and the fingerprint changes completely; two different files
+practically never share one. Comparing fingerprints is a cheap way to prove two files are
+identical without comparing them byte by byte.
+
+**Manifest = the recipe plus the receipt.** The receipt is the hash of every file (what's in the
+box). The recipe is everything needed to make it again: input revisions and their hashes, the
+registry, the code commit, library versions, parameters. With both, you can check a snapshot
+(`verify`) and rebuild it (`--reproduce`).
+
+**Determinism.** Reproducing only works if the same inputs always give the same outputs. Our
+conversion has no randomness and writes no timestamps into the data, so a re-run gives
+byte-identical Parquet files. That was tested before relying on it.
+
+**Bytes vs content.** The same table can be written to different bytes (compression, footer
+metadata, library version). Hashing the *values* separately tells "same data, different
+packaging" apart from "different data".
+
+**Immutability and atomic writes.** Never edit a released version; make a new one. Build in a
+temporary folder and rename it at the end, so a crash never leaves a half-written snapshot that
+looks complete.
+
+**Release gates.** Automated rules that decide whether a candidate becomes a release, like CI
+for data. Here the gate caught a real mistake on its first run (data converted with an older
+registry), and `v1` is kept, marked rejected, as a record of that.
