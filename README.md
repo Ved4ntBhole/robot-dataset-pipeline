@@ -1,5 +1,7 @@
 # Cross-Embodiment Robot Dataset Pipeline & MuJoCo Replay
 
+[![tests](https://github.com/Ved4ntBhole/robot-dataset-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/Ved4ntBhole/robot-dataset-pipeline/actions/workflows/tests.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 Ingests two public LeRobot manipulation datasets recorded on different robots, the bimanual
 **ALOHA** and the single-arm **SO-100**, and turns them into one validated, versioned dataset in a
 shared schema. Then it replays every episode through **MuJoCo Menagerie** models with forward
@@ -155,6 +157,8 @@ assets/          README GIFs and plot
 - `make all` is provided for Linux/macOS; the primary tested path is Windows (`run_all.ps1`).
 
 ## Credits and licences
+
+- This project's code: MIT ([LICENSE](LICENSE)). The datasets and models below keep their own licences.
 
 - Datasets: [LeRobot](https://github.com/huggingface/lerobot) on the Hugging Face Hub:
   [`lerobot/aloha_static_coffee`](https://huggingface.co/datasets/lerobot/aloha_static_coffee) (MIT) and

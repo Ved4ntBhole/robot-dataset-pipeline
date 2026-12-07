@@ -1,0 +1,39 @@
+# Runs the full test suite on every push and pull request, on Linux.
+# The tests are offline (synthetic fixtures); they only need the two MuJoCo Menagerie models,
+# which `rdp fetch-models` sparse-clones at the commit pinned in the registry.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    env:
+      MUJOCO_GL: osmesa          # software OpenGL, so the offscreen GIF-render test runs headless
+      PYOPENGL_PLATFORM: osmesa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install OSMesa (headless rendering)
+        run: sudo apt-get update && sudo apt-get install -y libosmesa6
+
+      - name: Install pinned dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Fetch MuJoCo Menagerie models
+        run: rdp fetch-models
+
+      - name: Check registry against the models
+        run: rdp registry
+
+      - name: Run tests
+        run: pytest -q -rs     # -rs lists any skipped tests and why

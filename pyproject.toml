@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "rdp"
 version = "0.1.0"
 description = "Cross-embodiment robot dataset pipeline: harmonise LeRobot datasets, validate them, replay in MuJoCo."
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 # Exact pins live in requirements.txt; these are the minimum versions the code needs.
 dependencies = [
     "huggingface_hub>=0.30",
