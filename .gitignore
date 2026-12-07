@@ -5,6 +5,9 @@ __pycache__/
 # Downloaded / generated data (manifests and small reports are committed explicitly)
 data/
 third_party/mujoco_menagerie/
-snapshots/*/*.parquet
+# snapshot data is reproducible from the manifest; manifests, logs and reports are committed
+snapshots/*/data/*.parquet
+snapshots/*/fk/
+snapshots/_building_*/
 *.mp4
 *.egg-info/

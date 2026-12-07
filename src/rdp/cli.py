@@ -82,24 +82,14 @@ def convert(
         typer.echo(f"   -> {out}")
 
 
-@app.command()
-def validate(
-    stage: str = typer.Option("all", help="raw, converted, fk, or all"),
-    max_episodes: int = typer.Option(None, help="Validate only the first N raw episodes per dataset."),
-    out: str = typer.Option("data/reports", help="Output folder for reports."),
-) -> None:
-    """Run quality checks (raw, converted, and MuJoCo FK replay); write per-episode reports and a summary."""
-    from pathlib import Path
-
+def _run_validation(stage: str, out_dir, fk_dir, max_episodes: int | None = None) -> dict:
+    """Run the chosen validation stages, write reports to out_dir and FK paths to fk_dir; return the summary."""
     from rdp.convert import UNIFIED_DIR, read_unified
+    from rdp.fk_checks import validate_fk
     from rdp.lerobot_io import load_raw_frames
     from rdp.report import write_dataset_report, write_summary
-    from rdp.fk_checks import validate_fk
     from rdp.validate import validate_converted, validate_raw
 
-    if stage not in ("raw", "converted", "fk", "all"):
-        raise typer.BadParameter("stage must be raw, converted, fk or all")
-    out_dir = Path(out) if Path(out).is_absolute() else REPO_ROOT / out
     regs = load_registry()
     reports = []
     for emb in regs.values():
@@ -112,15 +102,86 @@ def validate(
         if stage in ("fk", "all"):
             rep, paths = validate_fk(emb, unified)
             reports.append(rep)
-            FK_DIR.mkdir(parents=True, exist_ok=True)
-            paths.to_parquet(FK_DIR / f"{emb.id}_ee_paths.parquet", index=False)
+            fk_dir.mkdir(parents=True, exist_ok=True)
+            paths.to_parquet(fk_dir / f"{emb.id}_ee_paths.parquet", index=False)
     for rep in reports:
         write_dataset_report(rep, out_dir)
         checks = ", ".join(f"{c}={n}" for c, n in sorted(rep.episodes_by_check().items())) or "none"
         typer.echo(f"[{rep.stage:9s} {rep.embodiment_id:5s}] flagged {rep.n_flagged} of {len(rep.episodes)} episodes; "
                    f"episodes per check: {checks}")
-    write_summary(reports, out_dir, {k: e.validation.model_dump() for k, e in regs.items()})
-    typer.echo(f"reports -> {out_dir} (summary.md, summary.html)")
+    return write_summary(reports, out_dir, {k: e.validation.model_dump() for k, e in regs.items()})
+
+
+@app.command()
+def validate(
+    stage: str = typer.Option("all", help="raw, converted, fk, or all"),
+    max_episodes: int = typer.Option(None, help="Validate only the first N raw episodes per dataset."),
+    out: str = typer.Option("data/reports", help="Output folder for reports."),
+) -> None:
+    """Run quality checks (raw, converted, and MuJoCo FK replay); write per-episode reports and a summary."""
+    from pathlib import Path
+
+    if stage not in ("raw", "converted", "fk", "all"):
+        raise typer.BadParameter("stage must be raw, converted, fk or all")
+    out_dir = Path(out) if Path(out).is_absolute() else REPO_ROOT / out
+    summary = _run_validation(stage, out_dir, FK_DIR, max_episodes)
+    total = sum(o["flagged"] for o in summary["overall"]), sum(o["episodes"] for o in summary["overall"])
+    typer.echo(f"overall: {total[0]} of {total[1]} episodes flagged; reports -> {out_dir} (summary.md, summary.html)")
+
+
+@app.command()
+def snapshot(version: str = typer.Option(None, help="e.g. v3 (default: next free number)")) -> None:
+    """Freeze the current unified data + a fresh validation run into snapshots/vN with a manifest and release gate."""
+    import tempfile
+    from pathlib import Path
+
+    from rdp import snapshot as snap
+    from rdp.convert import UNIFIED_DIR, read_unified_metadata
+
+    regs = load_registry()
+    git = snap.git_state()
+    problems = []
+    for emb in regs.values():
+        problems += [f"{emb.id}: {p}" for p in check_against_model(emb)]
+        problems += [f"{emb.id}: {p}" for p in dl.check_info_against_registry(emb, dl.read_info(dl.raw_path(emb)))]
+    stale = [f"{e}: data/unified/{e}.parquet was made with registry {read_unified_metadata(UNIFIED_DIR / f'{e}.parquet')['registry_sha256'][:12]}, "
+             f"current is {registry_hash()[:12]} (run `rdp convert`)"
+             for e in regs if read_unified_metadata(UNIFIED_DIR / f"{e}.parquet")["registry_sha256"] != registry_hash()]
+    with tempfile.TemporaryDirectory() as tmp:
+        reports_dir, fk_dir = Path(tmp) / "reports", Path(tmp) / "fk"
+        summary = _run_validation("all", reports_dir, fk_dir)
+        gate = snap.evaluate_gate(summary, git=git, registry_problems=problems, stale_data=stale)
+        path = snap.create_snapshot(embodiments=regs, unified_dir=UNIFIED_DIR, fk_dir=fk_dir, reports_dir=reports_dir,
+                                    raw_dirs={e: dl.raw_path(emb) for e, emb in regs.items()}, summary=summary,
+                                    gate=gate, git=git, version=version)
+    for r in gate:
+        typer.echo(f"   [{'PASS' if r.passed else 'FAIL'}] {r.rule}: {r.detail}")
+    released = all(r.passed for r in gate)
+    typer.echo(f"{path.name}: {'RELEASED' if released else 'REJECTED (kept for inspection, not a release)'} -> {path}")
+    raise typer.Exit(code=0 if released else 1)
+
+
+@app.command()
+def verify(
+    version: str = typer.Argument(..., help="snapshot to check, e.g. v1"),
+    reproduce: bool = typer.Option(False, help="also re-run conversion from raw data and compare"),
+) -> None:
+    """Recompute every hash in snapshots/<version>; fail if any file changed, is missing, or was added."""
+    from rdp import snapshot as snap
+
+    path = snap.SNAPSHOTS_DIR / version
+    problems = snap.verify(path)
+    m = snap.load_manifest(path) if (path / snap.MANIFEST).exists() else {}
+    typer.echo(f"{version}: status {m.get('status', '?')}, {len(m.get('files', {}))} files in manifest, "
+               f"code {str(m.get('code', {}).get('commit'))[:12]}")
+    if reproduce:
+        regs = load_registry()
+        problems += snap.reproduce(path, regs, {e: dl.raw_path(emb) for e, emb in regs.items()})
+    failures = [p for p in problems if not p.startswith("note:")]
+    for p in problems:
+        typer.echo(f"   {'' if p.startswith('note:') else '! '}{p}")
+    typer.echo("verify: " + ("FAILED" if failures else "OK" + (" (reproduced from raw data)" if reproduce else "")))
+    raise typer.Exit(code=1 if failures else 0)
 
 
 def _emb_for(episode_id: str, embodiment: str | None):
