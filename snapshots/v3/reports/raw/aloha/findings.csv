@@ -1,0 +1,10 @@
+episode_id,check,severity,frame_start,frame_end,signal,joint,message
+aloha:000017,out_of_limits_within_tolerance,info,5,796,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0030 (within tolerance)"
+aloha:000034,out_of_limits_within_tolerance,info,8,782,state,right_gripper,"state.right_gripper outside [0.000, 1.000] by at most 0.0030 (within tolerance)"
+aloha:000034,out_of_limits_within_tolerance,info,5,781,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0154 (within tolerance)"
+aloha:000039,out_of_limits_within_tolerance,info,941,1041,state,right_gripper,"state.right_gripper outside [0.000, 1.000] by at most 0.0172 (within tolerance)"
+aloha:000039,out_of_limits,warning,942,1024,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by up to 0.053 (tolerance 0.05)"
+aloha:000039,out_of_limits_within_tolerance,info,938,941,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0494 (within tolerance)"
+aloha:000039,out_of_limits_within_tolerance,info,1025,1039,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0494 (within tolerance)"
+aloha:000041,out_of_limits_within_tolerance,info,942,1023,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0077 (within tolerance)"
+aloha:000044,out_of_limits_within_tolerance,info,838,937,action,right_gripper,"action.right_gripper outside [0.000, 1.000] by at most 0.0046 (within tolerance)"

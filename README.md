@@ -79,7 +79,7 @@ frame timestamps ([docs/REGISTRY.md](docs/REGISTRY.md), [docs/RESULTS.md](docs/R
 
 ## Results
 
-From snapshot `v2` ([docs/RESULTS.md](docs/RESULTS.md); regenerate with `scripts/run_all.ps1`):
+From snapshot `v3` ([docs/RESULTS.md](docs/RESULTS.md); regenerate with `scripts/run_all.ps1`):
 
 - **100 episodes** processed (50 per robot): 55,000 + 19,631 raw frames → 33,000 + 19,631 frames at 30 Hz.
 - **1 of 100 episodes flagged**: `aloha:000039`, where the right gripper's *commanded* value goes
@@ -92,8 +92,8 @@ From snapshot `v2` ([docs/RESULTS.md](docs/RESULTS.md); regenerate with `scripts
   sign flipped or offset ±30°), FK noticed 13 of 51, 7 of them invisible to the joint-level checks.
   It catches errors that put the hand into the table; it can't catch mirror-image errors that are
   still physically possible.
-- **Release gate**: `v1` was rejected (data had been converted with an older registry), `v2` released;
-  `rdp verify v2 --reproduce` rebuilds byte-identical data from the pinned raw files.
+- **Release gate**: `v1` was rejected (data had been converted with an older registry); `v2` and `v3` (final code) released;
+  `rdp verify v3 --reproduce` rebuilds byte-identical data from the pinned raw files.
 
 ![End-effector paths](assets/ee_paths.png)
 
@@ -109,7 +109,7 @@ never downloaded; the Parquet data is about 5 MB.
 ```powershell
 git clone https://github.com/Ved4ntBhole/robot-dataset-pipeline
 cd robot-dataset-pipeline
-powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1      # Windows: everything, about 5 min
+powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1      # Windows: everything, about 6 min (measured from a fresh clone)
 # make all                                                        # Linux/macOS equivalent
 ```
 
@@ -123,8 +123,8 @@ rdp convert               # -> data/unified/{aloha,so100}.parquet
 rdp validate              # raw + converted + FK checks -> data/reports/summary.html
 rdp replay aloha:000039   # watch an episode in the MuJoCo viewer
 rdp snapshot              # -> snapshots/vN (+ release gate)
-rdp verify v2 --reproduce
-pytest -q                 # 106 tests, offline (synthetic fixtures + the MuJoCo models)
+rdp verify v3 --reproduce
+pytest -q                 # 107 tests, offline (synthetic fixtures + the MuJoCo models)
 ```
 
 ## Repository layout

@@ -1,7 +1,7 @@
 # Interview prep
 
 Questions a Miko interviewer (Data, Simulation & Evaluation team) is likely to ask, answered from
-what this code actually does. Numbers are from snapshot v2 ([RESULTS.md](RESULTS.md)). For each
+what this code actually does. Numbers are from snapshot v3 ([RESULTS.md](RESULTS.md)). For each
 answer, know where the code is: the file pointers are there so you can open it during a screen share.
 
 ---

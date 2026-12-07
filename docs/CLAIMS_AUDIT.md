@@ -2,7 +2,7 @@
 
 Every sentence already written on the resume and the Miko application form, checked against the
 code and the results. Status: ✅ true · ⚠️ partly true (rewording suggested) · ❌ not true yet.
-Numbers come from snapshot v2 ([RESULTS.md](RESULTS.md)).
+Numbers come from snapshot v3 ([RESULTS.md](RESULTS.md)).
 
 **Summary: 37 claims; 31 ✅, 4 ⚠️, 2 ❌.** The ❌ items are things only you can make true: publishing the
 repo, and doing the MuJoCo review yourself. None of the ⚠️ items is false; each overstates
@@ -23,7 +23,7 @@ something slightly, and a one-line rewording fixes it.
 | R3 | Harmonised units (degrees vs radians), timestamps and sampling rates; | ✅ | `to_standard_units`, `episode_time`, `resample` (50→30 Hz) in [convert.py](../src/rdp/convert.py); [test_convert.py](../tests/test_convert.py) (sine-wave resampling, unit round trips) | |
 | R4 | automated checks flag missing frames, timestamp gaps, out-of-limit joints and unit mismatches, | ✅ | `check_missing_frames`, `check_timestamps`, `check_limits`, `check_units` in [validate.py](../src/rdp/validate.py); fault-injection tests; 1,200/1,200 injected faults caught on real episodes | |
 | R5 | writing per-episode quality reports | ✅ | [report.py](../src/rdp/report.py): `episodes.json/csv`, `findings.csv`, `summary.html` per stage | |
-| R6 | and versioned, tested snapshots. | ✅ | [snapshot.py](../src/rdp/snapshot.py): manifest, hashes, `rdp verify --reproduce`, release gate; [test_snapshot.py](../tests/test_snapshot.py); v1 rejected / v2 released | |
+| R6 | and versioned, tested snapshots. | ✅ | [snapshot.py](../src/rdp/snapshot.py): manifest, hashes, `rdp verify --reproduce`, release gate; [test_snapshot.py](../tests/test_snapshot.py); v1 rejected, v2 and v3 released; a fresh clone + `run_all.ps1` reproduces everything | |
 | R7 | Replayed recorded joint trajectories on MuJoCo Menagerie models of both arms | ✅ | [kinematics.py](../src/rdp/kinematics.py), `rdp replay`, `rdp render`; README GIFs | |
 | R8 | and computed end-effector paths with forward kinematics | ✅ | `RobotModel.forward_kinematics`; hand-written `reference_fk` matches MuJoCo to 1e-12 m ([test_kinematics.py](../tests/test_kinematics.py)); `assets/ee_paths.png` | |
 | R9 | to catch physically implausible episodes before they reach training. | ⚠️ | FK checks exist, are tested on injected faults and feed the release gate, but on the real data they flagged **0** episodes. | "…and computed end-effector paths with forward kinematics, adding plausibility checks (hand below the table, collisions, speed spikes) to the release gate." |
@@ -46,7 +46,7 @@ something slightly, and a one-line rewording fixes it.
 | F9 | I wrote pytest tests that feed in episodes with deliberately injected faults (a dropped frame, a joint in degrees instead of radians, a value past its limit) and check that each one gets caught. | ✅ | `FAULTS` in [test_validate.py](../tests/test_validate.py) (13 faults incl. exactly these three) + no-false-positive tests | See the note on "I" above. |
 | F10 | On the real data, the checks flagged **[N] of [M]** episodes. | ✅ | **N = 1, M = 100** (`aloha:000039`) | "On the real data, the checks flagged 1 of 100 episodes." |
 | F11 | I opened a sample in MuJoCo to confirm they were real problems, not false alarms. | ❌ | (a) Your review in [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) isn't done yet. (b) The one flagged episode is borderline (a gripper command 0.003 past tolerance) and probably *not* a real problem. | After you've done the review, something like: "The single flagged episode was a borderline gripper command; I replayed it and a sample of unflagged controls in MuJoCo and judged it **[your verdict]**. Because the public data turned out to be clean, I also injected 12 fault types into all 100 real episodes: all 1,200 were caught." |
-| F12 | Each dataset snapshot is versioned with a manifest so results can be reproduced. | ✅ | `rdp verify v2 --reproduce` rebuilds byte-identical data from pinned raw files | |
+| F12 | Each dataset snapshot is versioned with a manifest so results can be reproduced. | ✅ | `rdp verify v3 --reproduce` rebuilds byte-identical data from pinned raw files | |
 | F13 | Tools: Python, pandas, NumPy, MuJoCo, pytest, Git. | ✅ | requirements.txt | Also pyarrow, pydantic, Typer, matplotlib; optional to add. |
 
 ## Application form: units answer
@@ -68,7 +68,7 @@ something slightly, and a one-line rewording fixes it.
 | A2 | Data handling (NumPy, pandas, Parquet) | ✅ | throughout | |
 | A3 | Statistics | ✅ | percentiles/medians for thresholds, robust frame-rate estimate, FFT power above Nyquist, detection-rate benchmark | Modest, but real. |
 | A4 | Git | ✅ | one commit per working step with explanatory messages; `.gitattributes` for byte-exact snapshots | |
-| A5 | Linux / command line | ⚠️ | Command-line tool (`rdp`), PowerShell + Git Bash; a Makefile for Linux/macOS. Developed and tested on Windows. | See the Linux test result in the final phase notes. Running `make all` on Linux (WSL or Docker) yourself makes this fully true. |
+| A5 | Linux / command line | ⚠️ | Command-line tool (`rdp`), PowerShell + Git Bash; a Makefile for Linux/macOS. Developed and tested on Windows. | Not yet run on Linux: your WSL Ubuntu lacks `make` and `python3-venv` (installing needs your sudo password). Running `make all` there yourself makes this fully true: `sudo apt install make python3-venv`, clone, `make all`. |
 
 ## Not claimed, but worth knowing
 

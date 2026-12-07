@@ -1,0 +1,502 @@
+[
+ {
+  "source_episode_index": 0,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 454,
+  "n_output_frames": 454,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 1,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 468,
+  "n_output_frames": 468,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 2,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 420,
+  "n_output_frames": 420,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 3,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 416,
+  "n_output_frames": 416,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 4,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 401,
+  "n_output_frames": 401,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 5,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 354,
+  "n_output_frames": 354,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 6,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 357,
+  "n_output_frames": 357,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 7,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 351,
+  "n_output_frames": 351,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 8,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 368,
+  "n_output_frames": 368,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 9,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 388,
+  "n_output_frames": 388,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 10,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 364,
+  "n_output_frames": 364,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 11,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 377,
+  "n_output_frames": 377,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 12,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 369,
+  "n_output_frames": 369,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 13,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 357,
+  "n_output_frames": 357,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 14,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 375,
+  "n_output_frames": 375,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 15,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 384,
+  "n_output_frames": 384,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 16,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 365,
+  "n_output_frames": 365,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 17,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 409,
+  "n_output_frames": 409,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 18,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 385,
+  "n_output_frames": 385,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 19,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 367,
+  "n_output_frames": 367,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 20,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 366,
+  "n_output_frames": 366,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 21,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 370,
+  "n_output_frames": 370,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 22,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 387,
+  "n_output_frames": 387,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 23,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 375,
+  "n_output_frames": 375,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 24,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 365,
+  "n_output_frames": 365,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 25,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 408,
+  "n_output_frames": 408,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 26,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 353,
+  "n_output_frames": 353,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 27,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 326,
+  "n_output_frames": 326,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 28,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 378,
+  "n_output_frames": 378,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 29,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 374,
+  "n_output_frames": 374,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 30,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 418,
+  "n_output_frames": 418,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 31,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 575,
+  "n_output_frames": 575,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 32,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 416,
+  "n_output_frames": 416,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 33,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 425,
+  "n_output_frames": 425,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 34,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 376,
+  "n_output_frames": 376,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 35,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 393,
+  "n_output_frames": 393,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 36,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 440,
+  "n_output_frames": 440,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 37,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 382,
+  "n_output_frames": 382,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 38,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 402,
+  "n_output_frames": 402,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 39,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 341,
+  "n_output_frames": 341,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 40,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 473,
+  "n_output_frames": 473,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 41,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 475,
+  "n_output_frames": 475,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 42,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 417,
+  "n_output_frames": 417,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 43,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 423,
+  "n_output_frames": 423,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 44,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 367,
+  "n_output_frames": 367,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 45,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 351,
+  "n_output_frames": 351,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 46,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 346,
+  "n_output_frames": 346,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 47,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 418,
+  "n_output_frames": 418,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 48,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 361,
+  "n_output_frames": 361,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ },
+ {
+  "source_episode_index": 49,
+  "status": "converted",
+  "reason": "",
+  "n_source_frames": 401,
+  "n_output_frames": 401,
+  "duplicate_timestamps_dropped": 0,
+  "frames_across_gap": 0,
+  "notes": []
+ }
+]

@@ -4,14 +4,14 @@ Code: `src/rdp/snapshot.py`. Tests: `tests/test_snapshot.py`.
 
 ```powershell
 rdp snapshot                     # freeze current data + fresh validation into snapshots/vN; exit 1 if rejected
-rdp verify v2                    # recompute every hash; fail on any changed / missing / extra file
-rdp verify v2 --reproduce        # also re-convert from raw data and compare with the snapshot
+rdp verify v3                    # recompute every hash; fail on any changed / missing / extra file
+rdp verify v3 --reproduce        # also re-convert from raw data and compare with the snapshot
 ```
 
 ## What a snapshot contains
 
 ```
-snapshots/v2/
+snapshots/v3/
   manifest.json          everything below, plus provenance (committed to git)
   manifest.sha256        hash of manifest.json (committed)
   data/aloha.parquet     unified data (NOT in git: large, and reproducible)
@@ -73,9 +73,10 @@ can check them. Removing them silently would hide information.
 |---|---|---|
 | v1 | rejected | `data_matches_registry` failed: the unified data had been converted before the FK thresholds were added to the registry. The gate caught a real stale-data mistake on its first run. Kept as a record. |
 | v2 | released | all rules pass; 1 of 100 episodes flagged (`aloha:000039`); `rdp verify v2 --reproduce` rebuilds byte-identical data from the raw files |
+| v3 | released | final code (`83f96e1`); identical data and results to v2. The whole pipeline, run from a fresh clone with `scripts/run_all.ps1` (375 s), produced a v3 with the same gate result and byte-identical evidence docs and plot |
 
 ## In a fresh clone
 
-The Parquet files aren't in git, so `rdp verify v2` reports them missing. Run `rdp fetch-models`,
-`rdp download`, then `rdp verify v2 --reproduce`: this checks the raw files' hashes against the
+The Parquet files aren't in git, so `rdp verify v3` reports them missing. Run `rdp fetch-models`,
+`rdp download`, then `rdp verify v3 --reproduce`: this checks the raw files' hashes against the
 manifest, re-converts, and compares content hashes with the snapshot.
