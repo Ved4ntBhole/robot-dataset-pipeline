@@ -211,3 +211,24 @@ looks complete.
 **Release gates.** Automated rules that decide whether a candidate becomes a release, like CI
 for data. Here the gate caught a real mistake on its first run (data converted with an older
 registry), and `v1` is kept, marked rejected, as a record of that.
+
+## Phase 7: Putting it together, and keeping claims honest
+
+**End-to-end reproducibility means "from a fresh clone".** It's easy to have a pipeline that only
+works on the machine that built it: files that exist only locally, a `.gitignore` that hides too
+much, line endings that change in git. The test is to clone into an empty folder, run
+`scripts/run_all.ps1`, and get the same snapshot. That run found problems no unit test did.
+
+**Generated documentation.** RESULTS.md, the evidence files and the review checklist are produced by
+scripts from the data and the manifest. Numbers typed by hand into a README drift out of date;
+generated numbers can always be regenerated and checked.
+
+**A claims audit.** Write down every claim, find the file or test that backs it, and mark it true,
+partly true or not true. Most claims here were fully true; the useful ones were the partly-true ones,
+where the honest version ("FK catches errors that make motion impossible, not mirror-image ones") is
+also the more impressive answer in an interview, because it shows you measured the limits of your
+own tool.
+
+**Negative results are results.** The public data turned out clean (1 of 100 flagged). Rather than
+loosening checks until they find something, the pipeline proves its checks work by injecting
+faults into the real episodes, and reports the clean result as it is.

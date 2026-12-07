@@ -88,16 +88,31 @@ def hash_tree(root: Path, exclude: set[str] = frozenset({MANIFEST, MANIFEST_HASH
 
 # ---------------------------------------------------------------- provenance
 
+# Untracked files here could change the output (new code, config, scripts), so they count as "dirty".
+# Untracked files elsewhere (a log, personal notes) can't affect results and don't block a release.
+OUTPUT_AFFECTING = ("src/", "registry/", "scripts/", "tests/", "pyproject.toml", "requirements.txt")
+
+
 def git_state(repo: Path = REPO_ROOT) -> dict:
-    """Current commit and whether code/config differ from it (snapshots/ and data/ don't count)."""
+    """Current commit and whether the code that produces the data differs from it.
+
+    Dirty = any modified/deleted/staged tracked file (outside snapshots/ and data/), or any untracked
+    file in an output-affecting location (OUTPUT_AFFECTING).
+    """
     def run(*args: str) -> str:
-        return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True).stdout
     try:
-        commit = run("rev-parse", "HEAD")
-        dirty = run("status", "--porcelain", "--", ".", ":(exclude)snapshots", ":(exclude)data")
+        commit = run("rev-parse", "HEAD").strip()
+        status = run("status", "--porcelain", "--untracked-files=all", "--", ".",
+                     ":(exclude)snapshots", ":(exclude)data")
     except (subprocess.CalledProcessError, FileNotFoundError):
         return {"commit": None, "dirty": True, "dirty_files": ["(not a git repository)"]}
-    files = [line[3:] for line in dirty.splitlines()]
+    files = []
+    for line in status.splitlines():
+        code, path = line[:2], line[3:]
+        if code == "??" and not path.startswith(OUTPUT_AFFECTING):
+            continue
+        files.append(path)
     return {"commit": commit, "dirty": bool(files), "dirty_files": files}
 
 

@@ -169,3 +169,33 @@ def test_reproduce_matches_then_detects_changed_raw_data(built, monkeypatch):
     problems = snap.reproduce(path, {"so100": SO100}, {"so100": raw})
     assert any("raw file differs" in p for p in problems)
     assert any("re-converted data differs" in p for p in problems)
+
+
+# ---------------------------------------------------------------- git state (code_committed rule)
+
+def test_git_state_dirty_rules(tmp_path):
+    import subprocess
+
+    def git(*a):
+        subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)
+    git("init", "-q")
+    git("config", "user.email", "test@example.com")
+    git("config", "user.name", "test")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("x = 1\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "init")
+    assert snap.git_state(tmp_path)["dirty"] is False
+
+    (tmp_path / "notes.txt").write_text("my notes", encoding="utf-8")       # stray untracked file: fine
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "x.parquet").write_text("big", encoding="utf-8")   # data/ never counts
+    assert snap.git_state(tmp_path)["dirty"] is False
+
+    (tmp_path / "src" / "new_check.py").write_text("y = 2\n", encoding="utf-8")  # untracked code: blocks
+    s = snap.git_state(tmp_path)
+    assert s["dirty"] and s["dirty_files"] == ["src/new_check.py"]
+
+    (tmp_path / "src" / "new_check.py").unlink()
+    (tmp_path / "src" / "a.py").write_text("x = 2\n", encoding="utf-8")      # modified tracked file: blocks
+    assert snap.git_state(tmp_path)["dirty_files"] == ["src/a.py"]

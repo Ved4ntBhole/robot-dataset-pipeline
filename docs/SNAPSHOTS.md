@@ -61,7 +61,7 @@ inspection.
 | `flagged_fraction` | ≤ 5% of each embodiment's episodes flagged | a few borderline episodes are normal and get listed for review; a systematic bug (wrong unit, wrong sign) flags most episodes and must block |
 | `registry_consistent` | registry matches the MuJoCo models and each dataset's `info.json` | the recipe must agree with its inputs |
 | `data_matches_registry` | the unified files were converted with the current registry (hash in the Parquet footer) | stops releasing data made with an older recipe |
-| `code_committed` | no uncommitted changes outside `data/` and `snapshots/` | the recorded commit must actually be the code that ran |
+| `code_committed` | no modified tracked files (outside `data/`, `snapshots/`) and no untracked files in `src/`, `registry/`, `scripts/`, `tests/`, `pyproject.toml`, `requirements.txt` | the recorded commit must actually be the code that ran; a stray log or notes file elsewhere can't change results and doesn't block |
 
 Flagged episodes are **not removed**. They're released and listed in
 `manifest.validation.overall[].flagged_episodes`, so a training job can exclude them or a reviewer

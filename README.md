@@ -103,7 +103,7 @@ From snapshot `v2` ([docs/RESULTS.md](docs/RESULTS.md); regenerate with `scripts
 
 ## Run it
 
-Requirements: Python 3.10+ (tested on 3.13.1, Windows 11), git, about 300 MB of disk. No GPU. Videos are
+Requirements: Python 3.10+ (tested on 3.13.1, Windows 11), git, about 550 MB of disk (mostly the Python environment). No GPU. Videos are
 never downloaded; the Parquet data is about 5 MB.
 
 ```powershell
