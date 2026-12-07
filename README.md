@@ -154,7 +154,8 @@ assets/          README GIFs and plot
   recording may not be visible in these files. The checks are proven on injected faults instead.
 - **Thresholds tuned on the same data they're benchmarked on** (with rules fixed in advance; see the tuning log).
 - Two datasets, 50 episodes each; scene contacts only cover robot vs table/robot (no task objects).
-- `make all` is provided for Linux/macOS; the primary tested path is Windows (`run_all.ps1`).
+- Developed on Windows (`run_all.ps1` tested end to end from a fresh clone); the test suite also runs on Linux in
+  GitHub Actions. `make all` (Linux/macOS) mirrors `run_all.ps1` but hasn't been run end to end.
 
 ## Credits and licences
 

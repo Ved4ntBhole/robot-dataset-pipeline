@@ -4,8 +4,8 @@ Every sentence already written on the resume and the Miko application form, chec
 code and the results. Status: ✅ true · ⚠️ partly true (rewording suggested) · ❌ not true yet.
 Numbers come from snapshot v3 ([RESULTS.md](RESULTS.md)).
 
-**Summary: 37 claims; 31 ✅, 4 ⚠️, 2 ❌.** The ❌ items are things only you can make true: publishing the
-repo, and doing the MuJoCo review yourself. None of the ⚠️ items is false; each overstates
+**Summary: 37 claims; 32 ✅, 4 ⚠️, 1 ❌.** The ❌ item is one only you can make true: doing the MuJoCo
+review yourself. None of the ⚠️ items is false; each overstates
 something slightly, and a one-line rewording fixes it.
 
 > **A note on "I".** The form uses "I wrote" and "I built". The code was written with Claude Code
@@ -17,7 +17,7 @@ something slightly, and a one-line rewording fixes it.
 
 | # | Claim | Status | Evidence | Suggested rewording / note |
 |---:|---|:-:|---|---|
-| R0 | GitHub: `github.com/Ved4ntBhole/robot-dataset-pipeline` | ❌ | Repo exists only locally. | True once you approve creating the public repo and pushing. |
+| R0 | GitHub: `github.com/Ved4ntBhole/robot-dataset-pipeline` | ✅ | Public repo, MIT licence; GitHub Actions runs the 107 tests on Linux on every push | |
 | R1 | Built a pipeline that ingests public LeRobot manipulation datasets from two embodiments, the bimanual ALOHA (14-dim actions) and the single-arm SO-100 (6-dim), | ✅ | `rdp download` ([download.py](../src/rdp/download.py)); dims checked against `info.json` and the data ([RESULTS.md](RESULTS.md): 14/14 and 6/6) | |
 | R2 | into one standard schema backed by an embodiment registry of joint names, limits, action dimensions, units and control rates. | ✅ | [SCHEMA.md](SCHEMA.md), [registry/](../registry/), [registry.py](../src/rdp/registry.py) (pydantic schema), [test_registry.py](../tests/test_registry.py) | |
 | R3 | Harmonised units (degrees vs radians), timestamps and sampling rates; | ✅ | `to_standard_units`, `episode_time`, `resample` (50→30 Hz) in [convert.py](../src/rdp/convert.py); [test_convert.py](../tests/test_convert.py) (sine-wave resampling, unit round trips) | |
@@ -58,7 +58,7 @@ something slightly, and a one-line rewording fixes it.
 | U3 | A mislabelled unit makes joint velocities wrong by a factor of about 57 (1 rad ≈ 57.3°). | ✅ | arithmetic; used by the unit-ratio check (threshold √57.3) | |
 | U4 | Timestamp checks: compute the real frame rate from frame-to-frame gaps; detect gaps, duplicates and time going backwards. | ✅ | `measured_hz`, `check_fps`, `check_timestamps`; tests + benchmark | Real data had none of these problems (LeRobot timestamps are effectively frame_index/fps). |
 | U5 | Replaying episodes with forward kinematics reveals flipped axes or signs, such as an arm moving the wrong way or passing through the table. | ⚠️ | [FK_EVIDENCE.md](FK_EVIDENCE.md): of 51 injected sign/offset errors, FK noticed 13 (those that push the hand into the table). Mirror-image errors (e.g. a waist sign flip, arm swinging the other way) stay physically possible and were **not** caught. | "Replaying episodes with forward kinematics reveals sign or offset errors that make motion physically impossible, such as the hand passing through the table. Mirror-image errors that stay possible need a comparison with the camera video." |
-| U6 | Prevention: record units, frames and rates explicitly per robot, convert once at ingestion, and run the checks as automated tests on every new dataset. | ⚠️ | Registry ✅, convert once ✅, `rdp validate` + release gate ✅. But there's no CI that runs automatically on new data or commits. | Fine as a statement of approach. To make "automated" literal, add a GitHub Actions workflow (I can add one); otherwise say "run the checks and a release gate on every new dataset". |
+| U6 | Prevention: record units, frames and rates explicitly per robot, convert once at ingestion, and run the checks as automated tests on every new dataset. | ⚠️ | Registry ✅, convert once ✅, `rdp validate` + release gate ✅. GitHub Actions now runs the test suite (including the fault-injection tests) on every push. Running the *data* checks on a new dataset is still a command (`rdp validate` / `rdp snapshot`), not triggered automatically. | "…and run the checks automatically: fault-injection tests in CI on every change, and validation plus a release gate on every new dataset." |
 
 ## Familiarity answers ("used in a project")
 
@@ -68,7 +68,7 @@ something slightly, and a one-line rewording fixes it.
 | A2 | Data handling (NumPy, pandas, Parquet) | ✅ | throughout | |
 | A3 | Statistics | ✅ | percentiles/medians for thresholds, robust frame-rate estimate, FFT power above Nyquist, detection-rate benchmark | Modest, but real. |
 | A4 | Git | ✅ | one commit per working step with explanatory messages; `.gitattributes` for byte-exact snapshots | |
-| A5 | Linux / command line | ⚠️ | Command-line tool (`rdp`), PowerShell + Git Bash; a Makefile for Linux/macOS. Developed and tested on Windows. | Not yet run on Linux: your WSL Ubuntu lacks `make` and `python3-venv` (installing needs your sudo password). Running `make all` there yourself makes this fully true: `sudo apt install make python3-venv`, clone, `make all`. |
+| A5 | Linux / command line | ⚠️ | Command-line tool (`rdp`), PowerShell + Git Bash; a Makefile for Linux/macOS. Developed on Windows; the test suite passes on Linux in GitHub Actions (CI runs it, not you; the Makefile isn't exercised there). | Not yet run on Linux: your WSL Ubuntu lacks `make` and `python3-venv` (installing needs your sudo password). Running `make all` there yourself makes this fully true: `sudo apt install make python3-venv`, clone, `make all`. |
 
 ## Not claimed, but worth knowing
 
