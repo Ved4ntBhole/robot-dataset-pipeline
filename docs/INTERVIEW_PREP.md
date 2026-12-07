@@ -150,8 +150,8 @@ the recorded states, which this project doesn't do yet (it only does kinematics)
 
 Settle the SO-100 calibration with ground truth: compare replay frames with the camera video,
 or get the actual calibration file for the robot. Validate with a held-out set of episodes instead of
-tuning and benchmarking on the same ones. Store the converted dataset partitioned per episode. Add CI
-(GitHub Actions) so tests and the gate run on every push. Add a dynamics check: replay actions through
+tuning and benchmarking on the same ones. Store the converted dataset partitioned per episode. Extend CI
+(GitHub Actions already runs the tests on every push) to run the gate as well. Add a dynamics check: replay actions through
 the simulator, not just kinematics.
 
 ### 18. Why the MuJoCo model's convention as the standard, not the dataset's?

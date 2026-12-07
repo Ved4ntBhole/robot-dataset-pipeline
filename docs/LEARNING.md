@@ -232,3 +232,16 @@ own tool.
 **Negative results are results.** The public data turned out clean (1 of 100 flagged). Rather than
 loosening checks until they find something, the pipeline proves its checks work by injecting
 faults into the real episodes, and reports the clean result as it is.
+
+## After release: running it on Linux
+
+**WSL networking.** WSL 2 normally gives Linux its own virtual network behind NAT. VPN software (here,
+Cloudflare WARP's driver, even when disconnected) can break that, so Windows is online but Ubuntu isn't.
+`networkingMode=mirrored` in `%USERPROFILE%\.wslconfig` makes WSL share Windows' network instead.
+
+**"Reproducible" has a scope.** The same code and raw data on Linux gave byte-identical converted
+data and reports, but FK coordinates differed by up to 4e-16 m. Floating-point maths isn't
+associative, and different compilers and maths libraries (`sin`, `cos`) round differently in the last bit.
+That's why the manifest records the platform and library versions. Bit-exact claims hold per
+platform; across platforms you compare with a tolerance (as the FK test does against `reference_fk`).
+Pure data movement (unit conversion, resampling) happened to match exactly on both platforms.

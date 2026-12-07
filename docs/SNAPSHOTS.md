@@ -75,6 +75,22 @@ can check them. Removing them silently would hide information.
 | v2 | released | all rules pass; 1 of 100 episodes flagged (`aloha:000039`); `rdp verify v2 --reproduce` rebuilds byte-identical data from the raw files |
 | v3 | released | final code (`83f96e1`); identical data and results to v2. The whole pipeline, run from a fresh clone with `scripts/run_all.ps1` (375 s), produced a v3 with the same gate result and byte-identical evidence docs and plot |
 
+## Across platforms
+
+`make all` from a fresh clone on Ubuntu 24.04 (WSL, Python 3.12.3) gave the same gate result and
+built a snapshot whose unified Parquet files, validation reports and summary are byte-identical to v3
+built on Windows (Python 3.13.1): 23 of 27 manifest hashes match. The evidence docs and review checklist
+were byte-identical too. The four that differ:
+
+- `data/*_conversion_log.json` (2): same JSON, but v3's copies have Windows line endings. They were
+  converted before commit `0b6cc69` made the logs LF, and the gate checks the registry hash, not the code
+  version, so the older file was reused. `--reproduce` compares the Parquet content, not the logs.
+- `fk/*_ee_paths.parquet` (2): end-effector coordinates differ by at most 4e-16 m, in the last bit of a
+  float64. Different compilers and maths libraries round differently. No validation result changes.
+
+The end-effector plot PNG also differs (same reason, plus font rendering). So exact hashes are
+reproducible per platform; across platforms, the data is exact and the FK outputs agree to rounding.
+
 ## In a fresh clone
 
 The Parquet files aren't in git, so `rdp verify v3` reports them missing. Run `rdp fetch-models`,

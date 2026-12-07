@@ -4,7 +4,7 @@ Every sentence already written on the resume and the Miko application form, chec
 code and the results. Status: ✅ true · ⚠️ partly true (rewording suggested) · ❌ not true yet.
 Numbers come from snapshot v3 ([RESULTS.md](RESULTS.md)).
 
-**Summary: 37 claims; 32 ✅, 4 ⚠️, 1 ❌.** The ❌ item is one only you can make true: doing the MuJoCo
+**Summary: 37 claims; 33 ✅, 3 ⚠️, 1 ❌.** The ❌ item is one only you can make true: doing the MuJoCo
 review yourself. None of the ⚠️ items is false; each overstates
 something slightly, and a one-line rewording fixes it.
 
@@ -68,7 +68,7 @@ something slightly, and a one-line rewording fixes it.
 | A2 | Data handling (NumPy, pandas, Parquet) | ✅ | throughout | |
 | A3 | Statistics | ✅ | percentiles/medians for thresholds, robust frame-rate estimate, FFT power above Nyquist, detection-rate benchmark | Modest, but real. |
 | A4 | Git | ✅ | one commit per working step with explanatory messages; `.gitattributes` for byte-exact snapshots | |
-| A5 | Linux / command line | ⚠️ | Command-line tool (`rdp`), PowerShell + Git Bash; a Makefile for Linux/macOS. Developed on Windows; the test suite passes on Linux in GitHub Actions (CI runs it, not you; the Makefile isn't exercised there). | Not yet run on Linux: your WSL Ubuntu lacks `make` and `python3-venv` (installing needs your sudo password). Running `make all` there yourself makes this fully true: `sudo apt install make python3-venv`, clone, `make all`. |
+| A5 | Linux / command line | ✅ | Command-line tool (`rdp`) with a Makefile for Linux/macOS and `run_all.ps1` for Windows. You ran `make all` from a fresh clone in WSL Ubuntu 24.04 (Python 3.12): 107 tests passed, all gate rules passed, `rdp verify --reproduce` OK, 1 of 100 flagged. The data, reports and evidence docs were byte-identical to the Windows run ([SNAPSHOTS.md](SNAPSHOTS.md#across-platforms)). CI also runs the tests on Linux on every push. | |
 
 ## Not claimed, but worth knowing
 
