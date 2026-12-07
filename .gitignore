@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 # Downloaded / generated data (manifests and small reports are committed explicitly)
-data/
+/data/
 third_party/mujoco_menagerie/
 # snapshot data is reproducible from the manifest; manifests, logs and reports are committed
 snapshots/*/data/*.parquet

@@ -2,3 +2,5 @@
 *.png binary
 *.gif binary
 *.parquet binary
+# snapshot files are hashed in their manifest: git must store their bytes exactly (no line-ending conversion)
+snapshots/** -text

@@ -295,7 +295,7 @@ def convert_dataset(emb: Embodiment, raw_dir: Path, out_dir: Path = UNIFIED_DIR,
     table = pa.Table.from_pandas(pd.concat(parts, ignore_index=True), schema=schema, preserve_index=False)
     out_path = out_dir / f"{emb.id}.parquet"
     pq.write_table(table, out_path)
-    with open(out_dir / f"{emb.id}_conversion_log.json", "w", encoding="utf-8") as f:
+    with open(out_dir / f"{emb.id}_conversion_log.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump([asdict(lg) for lg in logs], f, indent=1)
     return out_path, logs
 
