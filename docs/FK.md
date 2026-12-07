@@ -8,7 +8,7 @@ Tests: `tests/test_kinematics.py`. Evidence: `python scripts/fk_evidence.py` →
 ## Models
 
 MuJoCo Menagerie, commit `79a68d43`, sparse checkout of `aloha/` and `trs_so_arm100/` via
-`rdp fetch-models` (Apache-2.0; licence files kept in `third_party/mujoco_menagerie/<model>/LICENSE`).
+`rdp fetch-models`. Licences: ALOHA model BSD-3-Clause (Trossen Robotics), SO-100 model Apache-2.0; the licence files stay in `third_party/mujoco_menagerie/<model>/LICENSE`, and the models are downloaded, not redistributed in this repo.
 Each scene's `scene.xml` (robot + table/floor) is loaded.
 
 ## Replay = copying converted values into qpos
